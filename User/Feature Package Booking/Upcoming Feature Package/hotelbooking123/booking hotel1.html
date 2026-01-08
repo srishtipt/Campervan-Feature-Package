@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TravelKeet — Booking</title>
+
+  <!-- Font Awesome (for user icon) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --accent:#6bbf59;
+      --muted:#d5dfb6;
+      --danger:#e74c3c;
+      --bg:#f5f5f5;
+      --card-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      --radius:12px;
+      --max-width:1100px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    html,body{height:100%;background:var(--bg);color:#222;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+
+    /* Page wrapper */
+    .page{min-height:100vh;display:flex;flex-direction:column;align-items:center}
+
+    /* ---------- HEADER ---------- */
+    header{
+      width:100%;
+      background:#fff;
+      box-shadow:0 3px 10px rgba(0,0,0,0.06);
+      position:sticky;top:0;z-index:40;
+    }
+    .header-inner{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    /* logo */
+    .brand{display:flex;align-items:center}
+    .brand img{height:44px;display:block;width: 105px;height: 50px;}
+
+    /* right area: nav + profile */
+    .right-area{display:flex;align-items:center;gap:18px}
+
+    /* desktop nav links (placed near profile) */
+    .nav-links{display:flex;gap:20px;align-items:center;white-space:nowrap}
+    .nav-links a{font-size:15px;color:#222;padding:6px 4px;font-weight:500}
+
+    /* profile circle with FA icon */
+    .profile{
+      width:42px;height:42px;border-radius:50%;
+      background:#02907b;display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+    }
+    .profile i{color:#fff;font-size:18px}
+
+    /* hamburger (mobile only) */
+    .hamburger{
+      display:none;
+      width:26px;height:20px;flex-direction:column;justify-content:space-between;cursor:pointer;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .hamburger span{display:block;height:3px;border-radius:3px;background:#333}
+
+    /* mobile dropdown (hidden by default) */
+    .mobile-menu{
+      display:none;
+      width:100%;
+      background:#fff;
+      box-shadow:var(--card-shadow);
+    }
+    .mobile-menu-inner{max-width:var(--max-width);margin:0 auto;padding:8px 12px;display:flex;flex-direction:column}
+    .mobile-menu a{display:block;padding:12px 0;text-align:center;border-bottom:1px solid rgba(0,0,0,0.04);font-size:16px}
+    .mobile-menu a:last-child{border-bottom:0}
+
+    /* ---------- Title & Tabs ---------- */
+    .title{max-width:var(--max-width);width:100%;margin:26px auto 8px;padding:0 20px;text-align:center}
+    .title h2{font-size:28px;letter-spacing:.4px;margin-bottom:8px}
+    .title p{color:#555;font-size:14px}
+
+    .tabs{max-width:var(--max-width);margin:18px auto;padding:0 18px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+    .tab{padding:8px 22px;border-radius:100px;background:transparent;font-weight:600;cursor:pointer;white-space:nowrap}
+    .tab.up{background:var(--accent);color:#fff}
+    .tab.cancel{color:var(--danger)}
+
+    /* ---------- Booking list ---------- */
+    .booking-wrap{max-width:var(--max-width);width:100%;margin:8px auto 60px;padding:0 20px}
+    .booking-card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow);display:flex;gap:22px;align-items:flex-start;margin-bottom:28px}
+    .booking-img{width:320px;height:240px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#eee}
+    .booking-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .booking-info{flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+    .booking-info h3{font-size:20px;margin-bottom:6px;font-weight:700}
+    .meta{color:#555;font-size:18px;line-height:2.0}
+    .actions{margin-top:105px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn-accept{background:var(--muted);border:none;padding:10px 22px;border-radius:22px;cursor:pointer}
+    .btn-cancel{background:transparent;border:2px solid rgba(231,76,60,0.18);color:var(--danger);padding:10px 22px;border-radius:22px;cursor:pointer}
+
+    /* desktop tweaks */
+    @media(min-width:1100px){
+      .booking-img{width:380px;height:260px}
+      .header-inner{padding:18px 10px}
+    }
+
+    /* ---------- Mobile behavior ---------- */
+    @media(max-width:768px){
+
+      /* header */
+      .header-inner{padding:12px 14px}
+      .nav-links{display:none}            /* hide desktop links */
+      .hamburger{display:flex}           /* show hamburger */
+      .right-area{gap:12px}
+
+      /* mobile menu shown/hidden by .mobile-open on body (JS toggles it) */
+      .mobile-menu{display:none}
+      body.mobile-open .mobile-menu{display:block}
+
+      /* cards stack */
+      .booking-card{flex-direction:column;align-items:center;text-align:center;padding:18px}
+      .booking-img{width:100%;height:220px}
+      .booking-info{margin-top:12px}
+      .tabs{gap:12px;padding:0 12px}
+      .tab{padding:6px 16px;font-size:14px}
+    }
+
+    /* very small phones */
+    @media(max-width:420px){
+      .tab{padding:6px 12px;font-size:13px}
+      .brand img{height:40px}
+    }
+
+    /* small interaction nicety: focus outlines */
+    a:focus, button:focus, .hamburger:focus{outline:3px solid rgba(0,0,0,0.06);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <!-- LOGO -->
+        <div class="brand">
+          <img src="images/travelkeet.jpg" alt="TravelKeet Logo" />
+        </div>
+
+        <!-- RIGHT: hamburger (mobile) + desktop nav + profile -->
+        <div class="right-area">
+
+          <!-- HAMBURGER (mobile) -->
+          <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span><span></span>
+          </button>
+
+          <!-- DESKTOP NAV (visible on desktop; hidden on mobile) -->
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#" role="link">Home</a>
+            <a href="#" role="link">Operators</a>
+            <a href="#" role="link">Advertisement</a> <!-- NEW -->
+            <a href="#" role="link">Bookings</a>
+            <a href="#" role="link">Services</a>
+            <a href="#" role="link">Packages</a>
+            <a href="#" role="link">Contact Us</a>
+          </nav>
+
+          <!-- PROFILE with FA icon -->
+          <div class="profile" title="Profile">
+            <i class="fa-solid fa-user"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE MENU (full-width dropdown that appears on mobile) -->
+      <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+        <div class="mobile-menu-inner">
+          <a href="#" class="mobile-link">Home</a>
+          <a href="#" class="mobile-link">Operators</a>
+          <a href="#" class="mobile-link">Advertisement</a> <!-- NEW -->
+          <a href="#" class="mobile-link">Bookings</a>
+          <a href="#" class="mobile-link">Services</a>
+          <a href="#" class="mobile-link">Packages</a>
+          <a href="#" class="mobile-link">Contact Us</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- TITLE -->
+    <section class="title">
+      <h2>BOOKING</h2>
+      <p>All your travel experience and travel updates at one place.</p>
+    </section>
+
+    <!-- TABS -->
+    <div class="tabs" role="tablist" aria-label="Booking status">
+      <div class="tab up" role="tab" aria-selected="true">Upcoming</div>
+      <div class="tab cancel" role="tab">Cancelled</div>
+      <div class="tab" role="tab">Completed</div>
+    </div>
+
+    <!-- MAIN: Booking cards -->
+    <main class="booking-wrap" role="main" aria-live="polite">
+      <!-- Card 1 -->
+      <article class="booking-card">
+        <figure class="booking-img" aria-hidden="true">
+          <img src="images/adventurenature.png" alt="mountain trip" />
+        </figure>
+
+        <div class="booking-info">
+          <div>
+            <h3>ADVENTURE &amp; NATURE</h3>
+            <div class="meta">
+              <div><strong>Booking Date:</strong> Feb. 4, 2025</div>
+              <div>Package ID : PKG00072</div>
+              <div>Feb. 5, 2025 – Feb. 10, 2025</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-accept" aria-label="waiting for approval">Waiting for an approval</button>
+            <button class="btn-cancel" aria-label="cancel booking">Cancel</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="booking-card">
+        <figure class="booking-img" aria-hidden="true">
+          <img src="images/traveltk23.png" alt="van trip" />
+        </figure>
+
+        <div class="booking-info">
+          <div>
+            <h3>TRAVELTK23</h3>
+            <div class="meta">
+              <div><strong>Booking Date:</strong> Feb. 4, 2025</div>
+              <div>Campervan ID : CRVAN00012</div>
+              <div>Feb. 5, 2025 – Feb. 10, 2025</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-accept">Waiting for an approval</button>
+            <button class="btn-cancel">Cancel</button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+  </div> <!-- /.page -->
+
+  <script>
+    // Mobile menu toggle logic
+    (function(){
+      const body = document.body;
+      const hamburger = document.getElementById('hamburgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      function openMenu() {
+        body.classList.add('mobile-open');
+        hamburger.setAttribute('aria-expanded','true');
+        mobileMenu.setAttribute('aria-hidden','false');
+      }
+      function closeMenu() {
+        body.classList.remove('mobile-open');
+        hamburger.setAttribute('aria-expanded','false');
+        mobileMenu.setAttribute('aria-hidden','true');
+      }
+      function toggleMenu() {
+        if(body.classList.contains('mobile-open')) closeMenu(); else openMenu();
+      }
+
+      hamburger.addEventListener('click', toggleMenu);
+
+      // Close when any mobile link clicked
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', (e)=>{
+          closeMenu();
+        });
+      });
+
+      // Close menu automatically when resizing to desktop
+      window.addEventListener('resize', () => {
+        if(window.innerWidth > 768 && body.classList.contains('mobile-open')){
+          closeMenu();
+        }
+      });
+
+      // Close on Escape key
+      window.addEventListener('keydown', (e) => {
+        if(e.key === 'Escape' && body.classList.contains('mobile-open')){
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

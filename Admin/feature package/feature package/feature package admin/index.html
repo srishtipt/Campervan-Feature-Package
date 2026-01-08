@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Package - Travel Keet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f9fafb;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .logo-container {
+            padding:0 20px 30px 20px;
+        }
+
+        .logo-container svg {
+            height: auto;
+            width: 180px;
+        }
+
+        .nav-menu {
+            padding: 0 12px;
+        }
+
+        .nav-item {
+            padding: 14px 20px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 18px;
+            color: #374151;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .nav-item.active {
+            background-color: #4ade80;
+            color: #1f2937;
+        }
+
+        .nav-item .arrow {
+            font-size: 12px;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            overflow-y: auto;
+               padding-top: 100px; 
+        }
+
+        /* Header */
+       .header {
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: fixed; /* Stay on top */
+    top: 0;
+    left: 250px; /* Width of sidebar */
+    right: 0;
+    height: 80px;
+    z-index: 1000;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+        .header-info h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #4ade80;
+            margin-bottom: 4px;
+        }
+
+        .header-info p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .profile-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #4ade80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .profile-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 32px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 672px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .stat-card.active {
+            background-color: #d1fae5;
+        }
+
+        .stat-card.inactive {
+            background-color: #dbeafe;
+        }
+
+        .stat-label {
+            font-size: 22px;
+            color: #4b5563;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 300;
+        }
+
+        .stat-card.active .stat-value {
+            color: #4ade80;
+        }
+
+        .stat-card.inactive .stat-value {
+            color: #60a5fa;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .onboard-btn {
+            background-color: #4ade80;
+            color: white;
+            padding: 14px 40px;
+            border-radius: 999px;
+            border: none;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.2s;
+             display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 220px; 
+        }
+
+        .onboard-btn:hover {
+            background-color: #22c55e;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #ef4444;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Filter Bars */
+        .filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .filter-bar {
+            border: 2px solid #4ade80;
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: white;
+            flex: 0 0 360px;
+            max-width: 360px;
+        }
+
+        .filter-icon {
+            width: 20px;
+            height: 20px;
+            color: #4ade80;
+        }
+
+        .filter-label {
+            font-size: 14px;
+            color: #374151;
+            white-space: nowrap;
+        }
+
+        .filter-select {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            color: #374151;
+            background: transparent;
+            cursor: pointer;
+        }
+        .filter-input {
+            width: 80px; /* Reduce this value to make smaller */
+            max-width: 80px;
+            min-width: 60px; /* Prevents shrinking too much */
+            background: #ffffff;
+            border: 2px solid #000;
+            border-radius: 8px;
+            height: 35px;
+            padding: 0 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+
+        /* ===================== PACKAGE CARDS ===================== */
+
+        /* 2 cards per row, 3rd under 1st */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            align-items: start;
+            justify-items: start;
+        }
+
+        .package-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+            max-width: 460px;          /* 🔼 wider horizontal card */
+        }
+
+        .package-image {
+            width: 180px;
+            height: 160px;
+            border-radius: 14px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .package-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .package-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .star-icon {
+            width: 14px;
+            height: 14px;
+            fill: #facc15;
+        }
+
+        .rating-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .package-details {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .package-details div {
+            margin-bottom: 4px;
+        }
+
+        .view-btn {
+            margin-top: 12px;
+            background-color: #36c173;
+            color: #ffffff;
+            padding: 8px 24px;
+            border: none;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .view-btn:hover {
+            background-color: #27a862;
+        }
+
+        .view-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .filter-grid {
+                flex-direction: column;
+            }
+
+            .filter-bar {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+      
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-container">
+                <svg width="140" height="60" viewBox="0 0 140 60">
+                <svg class="logo" viewBox="0 10 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <image 
+                        href="images/Vector.png" 
+                        x="0" 
+                        y="-48" 
+                        width="500" 
+                        height="500"
+                        preserveAspectRatio="xMidYMid meet"
+                    />
+                </svg>
+            </svg>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item" onclick="setActive(this)">Dashboard</div>
+                <div class="nav-item" onclick="setActive(this)">Operators</div>
+                <div class="nav-item active" onclick="setActive(this)">Feature Package</div>
+                <div class="nav-item" onclick="setActive(this)">Advertisement</div>
+                <div class="nav-item" onclick="setActive(this)">Bookings</div>
+                <div class="nav-item" onclick="setActive(this)">Customers</div>
+                <div class="nav-item" onclick="setActive(this)">
+                    Revenue
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="nav-item" onclick="setActive(this)">
+                    Settings
+                    <span class="arrow">▼</span>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-info">
+                    <h1>Feature Package</h1>
+                    <p>Manage and oversee your team for smooth operations</p>
+                </div>
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card active">
+                        <div class="stat-label">Active Package</div>
+                        <div class="stat-value">1</div>
+                    </div>
+                    <div class="stat-card inactive">
+                        <div class="stat-label">Inactive Package</div>
+                        <div class="stat-value">1</div>
+                    </div>
+                </div>
+
+                <!-- Package Requests Section -->
+                <div class="section-header">
+                    <h2 class="section-title">Package Requests</h2>
+                    <button class="onboard-btn">
+                        Onboard Package
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+
+                <!-- Package Lists Section -->
+                <h2 class="section-title" style="margin-bottom: 24px;">Package Lists</h2>
+
+                <!-- Filter Bars -->
+                <div class="filter-grid">
+                    <div class="filter-bar">
+                        <svg class="filter-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span class="filter-label">Search By :</span>
+                        <select class="filter-select">
+                            <option>Operator ID</option>
+                            <option>Package Name</option>
+                        </select>
+                        <input type="text" class="filter-input" placeholder="">
+                    </div>
+
+                    <div class="filter-bar">
+                        <svg class="filter-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                        </svg>
+                        <span class="filter-label">Filter By :</span>
+                        <select class="filter-select">
+                            <option>Caravan</option>
+                            <option>Motorhome</option>
+                        </select>
+                        <input type="text" class="filter-input" placeholder="">
+                    </div>
+                </div>
+
+                <!-- Package Cards -->
+                <div class="packages-grid">
+                    <!-- Night Ride card -->
+                    <div class="package-card">
+                        <img
+                            src="images/Frame 427319819 (2).png"
+                            alt="Night Ride"
+                            class="package-image"
+                        />
+                        <div class="package-content">
+                            <div class="package-header">
+                                <h3 class="package-title">Night Ride</h3>
+                                <div class="rating">
+                                    <svg class="star-icon" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                    </svg>
+                                    <span class="rating-text">7.8</span>
+                                </div>
+                            </div>
+                            <div class="package-details">
+                                <div>Operator ID : TK007</div>
+                                <div>Operator Name : Monkey</div>
+                                <div>No.of campervan : 2</div>
+                            </div>
+                            <button class="view-btn">View Detail</button>
+                        </div>
+                    </div>
+
+                    <!-- Blossom day -->
+                    <div class="package-card">
+                        <img src="images/Frame 427319819 (3).png" alt="Blossom day" class="package-image">
+                        <div class="package-content">
+                            <div class="package-header">
+                                <h3 class="package-title">Blossom day</h3>
+                                <div class="rating">
+                                    <svg class="star-icon" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span class="rating-text">7.8</span>
+                                </div>
+                            </div>
+                            <div class="package-details">
+                                <div>Operator ID : TK007</div>
+                                <div>Operator Name : Monkey</div>
+                                <div>No.of campervan : 2</div>
+                            </div>
+                            <button class="view-btn">View Detail</button>
+                        </div>
+                    </div>
+
+                    <!-- Heaven on Earth -->
+                    <div class="package-card">
+                        <img src="images/Frame 427319819 (1).png" alt="Heaven on Earth" class="package-image">
+                        <div class="package-content">
+                            <div class="package-header">
+                                <h3 class="package-title">Heaven on Earth</h3>
+                                <div class="rating">
+                                    <svg class="star-icon" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span class="rating-text">7.8</span>
+                                </div>
+                            </div>
+                            <div class="package-details">
+                                <div>Operator ID : TK007</div>
+                                <div>Operator Name : Monkey</div>
+                                <div>No.of campervan : 2</div>
+                            </div>
+                            <button class="view-btn">View Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setActive(element) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

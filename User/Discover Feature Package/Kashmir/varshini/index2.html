@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Keet - Kashmir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+     <style>
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ===== Minimal CSS tweak to ensure the navbar stays on top =====
+           We keep this very small: raise .main-nav z-index in case any stacking
+           contexts are created by ancestors. The !important keeps the fixed nav
+           above other elements even if they create stacking contexts. */
+        .main-nav {
+          z-index: 9999 !important;
+        }
+
+        /* rest of your original CSS unchanged... */
+        /* hero section */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 50vh;  /* taller hero area */
+            background: linear-gradient(
+                180deg,
+                rgba(18, 79, 119, 0.85) 0%,
+                rgba(55, 108, 146, 0.9) 100%
+            ),
+            url('images/background.png'); /* your image */
+            background-size: cover;            /* important: cover, not contain */
+            background-position: center center;
+            background-repeat: no-repeat;
+            padding-top: 24px;                 /* spacing from top for nav */
+            padding-bottom: 64px;              /* spacing at bottom */
+        }
+
+        .search-box-shadow {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        .dropdown-arrow::after {
+            content: '▼';
+            font-size: 10px;
+            margin-left: 8px;
+        }
+
+        
+        /* footer section */
+        .footer {
+            width: 100vw; /* full browser width */
+            margin:auto; /* forces edge-to-edge even inside containers */
+            background: linear-gradient(190deg, #5dd9a5 0%, #4ecdc4 50%, #45b7d1 100%);
+            color: white;
+            padding: 50px 50px 50px;
+        }
+
+        .footer-container { /* You can increase to 40px if you want more spacing */
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .footer-logo-icon {
+            background: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            width: auto !important;
+            height: auto !important;
+        }
+
+        .footer-description {
+            text-align: justify;
+            line-height: 1.8;
+            color: white;
+            font-size: 14px;
+        }
+
+        .footer-right {
+            display: flex;
+            justify-content:space-evenly;
+            gap: 70px;
+            min-width: 1000px;
+        }
+
+        .footer-column {
+            min-width: 100px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-column ul li a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 20px 20px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .footer-left {
+                max-width: 100%;
+            }
+
+            .footer-right {
+                width: 100%;
+                justify-content: flex-start;
+                gap: 30px;
+                min-width: auto;
+                flex-wrap: wrap;
+            }
+
+            .footer-column {
+                min-width: 120px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-right {
+                flex-direction: column;
+            }
+
+            .footer-column {
+                width: 100%;
+            }
+        }
+
+        /* mobile view  */
+        /* ========= HERO & TITLE MOBILE ========= */
+        .hero-title {
+            font-size: 200px;
+            letter-spacing: 0.42em;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 120px;
+                letter-spacing: 0.25em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 60vh;
+                padding-top: 80px;
+                padding-bottom: 32px;
+            }
+
+            .hero-title {
+                font-size: 64px;
+                letter-spacing: 0.18em;
+            }
+        }
+
+        /* ========= SEARCH BOX MOBILE ========= */
+        .search-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                border-radius: 24px;
+                padding: 12px 16px;
+            }
+
+            .search-box .search-field {
+                border-right: none !important;
+                border-bottom: 1px solid #e5e7eb; /* gray-200 */
+                padding: 8px 0;
+            }
+
+            .search-box .search-field:last-of-type {
+                border-bottom: none;
+            }
+
+            .search-box button {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 4px;
+            }
+        }
+
+        /* ========= NAV BAR MOBILE ========= */
+        @media (max-width: 768px) {
+            .main-nav {
+                height: 64px;
+                padding-left: 16px;
+                padding-right: 16px;
+                border-radius: 0 0 16px 16px;
+            }
+        }
+
+        /* ========= FOOTER MOBILE FIX ========= */
+        @media (max-width: 768px) {
+            .footer-right {
+                min-width: auto;
+                flex-wrap: wrap;
+            }
+        }
+
+        .range-slider {
+            position: relative;
+            width: 100%;
+            max-width: 260px;
+            height: 40px; /* increased to give vertical space */
+            margin: 0 auto;
+            display: flex;
+            align-items: center; /* ⬅ centers track and thumbs vertically */
+        }  /* ensures center */
+
+        /* Grey background line */
+        .range-slider .slider-track,
+        .range-slider .slider-range {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Green selected range */
+        .range-slider .slider-range {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            background: #22c55e; /* Tailwind green-500 */
+            border-radius: 999px;
+        }
+
+        /* Both range inputs stacked */
+        .range-slider input[type="range"] {
+            position: absolute;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: transparent;
+            pointer-events: none;
+            -webkit-appearance: none;
+        }
+
+        /* Thumb style */
+        .range-slider input[type="range"]::-webkit-slider-thumb {
+            pointer-events: auto;
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 999px;
+            border: 2px solid #22c55e;
+            background: #ffffff;
+        }
+
+        .range-slider input[type="range"]::-moz-range-thumb {
+            pointer-events: auto;
+            height: 18px;
+            width: 18px;
+            border-radius: 999px;
+            border: 2px solid #22c55e;
+            background: #ffffff;
+        }
+
+        /* Hide default tracks */
+        .range-slider input[type="range"]::-webkit-slider-runnable-track {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        .range-slider input[type="range"]::-moz-range-track {
+            background: transparent;
+        }
+        .range-values {
+            font-size: 16px; /* change to any px */
+            font-weight: 600;
+        }
+        /* --- HERO & TITLE: MOBILE OVERRIDE --- */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 40vh;          /* a bit shorter on mobile */
+                padding-top: 90px;         /* room for fixed nav */
+                padding-bottom: 32px;
+            }
+
+            .hero-title {
+                font-size: 42px;           /* smaller text */
+                letter-spacing: 0.25em;
+            }
+        }
+
+        /* --- SEARCH BOX: KEEP PILL SHAPE, JUST SHRINK & SCROLL --- */
+        @media (max-width: 768px) {
+            .search-box-shadow {
+                border-radius: 999px;
+            }
+
+            .search-box {
+                display: flex;
+                flex-wrap: wrap;         /* stay in one row */
+                align-items: center;
+                justify-content: flex-start;
+                gap: 8px;
+                overflow-x: auto;          /* scroll if it doesn’t fit */
+                padding: 8px 10px;
+                border-radius: 999px;
+                width: 100%;
+            }
+
+            .search-box .search-field {
+                flex: 1 1 25%;            /* don’t shrink too much */
+                min-width: 100px;          /* each field has some width */
+                border-right: 1px solid #e5e7eb !important;
+                border-bottom: none !important;
+                padding: 0 6px;
+            }
+
+            .search-box button {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                margin-left: 12px;
+                padding: 8px 16px;
+            }
+        }
+
+        /* extra tiny phones: scale the whole pill a bit */
+        @media (max-width: 480px) {
+            .search-box-shadow {
+                transform: scale(0.9);
+                transform-origin: center top;
+            }
+        }
+        /* --- NAV: default logo size (desktop & tablet) --- */
+        .main-nav img {
+            height: 48px;      /* keeps aspect ratio */
+            width: auto;
+        }
+
+        /* --- NAV: mobile tweaks --- */
+        @media (max-width: 768px) {
+            .main-nav {
+                height: 52px;              /* smaller bar */
+                padding-left: 12px;
+                padding-right: 12px;
+                border-radius: 0 0 16px 16px;
+            }
+
+            .main-nav img {
+                height: 28px;              /* smaller logo */
+            }
+
+            .main-nav button {
+                padding: 4px 12px;         /* smaller pill button */
+                font-size: 9px;
+            }
+        }
+
+        /* extra small phones */
+        @media (max-width: 480px) {
+            .main-nav {
+                height: 52px;
+            }
+
+            .main-nav img {
+                height: 28px;
+            }
+
+            .main-nav button {
+                padding: 4px 12px;
+                font-size: 9px;
+            }
+        }
+        /* keep nav above everything */
+.main-nav { z-index: 9999 !important; }
+
+/* slide down animation for the mobile panel */
+@keyframes slideDown {
+  0% { transform: translateY(-12px) scale(0.99); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.animate-slide-down {
+  animation: slideDown 220ms ease-out;
+}
+
+/* ensure mobileMenu overlay covers safe area on iOS */
+#mobileMenu { -webkit-overflow-scrolling: touch; }
+
+/* optional: slightly larger tap targets for mobile menu links */
+#mobileMenu nav a { padding: 8px 0; display: block; }
+
+        /* ========= SEARCH BOX (DESKTOP + MOBILE) ========= */
+        .search-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        /* keep horizontal pill on mobile, just tighten spacing so it fits */
+        @media (max-width: 768px) {
+            .search-box {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                border-radius: 9999px;      /* pill */
+                padding: 8px 10px;
+                gap: 4px;
+            }
+
+            .search-box .search-field {
+                display: flex;
+                align-items: center;
+                padding: 0 6px;
+                border-right: 1px solid #e5e7eb !important;
+                border-bottom: none !important;
+                min-width: 0;
+            }
+
+            .search-box .search-field input {
+                font-size: 12px;           /* slightly smaller text so everything fits */
+            }
+
+            .search-box button {
+                white-space: nowrap;       /* “Search here” stays on one line */
+                padding: 8px 16px;
+                margin-left: 8px;
+                flex-shrink: 0;
+            }
+        }
+        /* ========== MOBILE SEARCH BOX: VERTICAL CARD STYLE ========== */
+        @media (max-width: 768px) {
+
+            /* outer white box becomes a rectangle card, centered */
+            .search-box-shadow {
+                border-radius: 16px !important;
+                max-width: 360px;
+                margin: 0 auto;
+            }
+
+            /* stack fields vertically, full width */
+            .search-box {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                justify-content: flex-start !important;
+                gap: 8px;
+                padding: 14px 16px !important;
+                border-radius: 16px !important;
+            }
+
+            .search-box .search-field {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                padding: 8px 0;
+                border-right: none !important;
+                border-bottom: 1px solid #e5e7eb !important;
+            }
+
+            .search-box .search-field:last-of-type {
+                border-bottom: none !important;
+            }
+
+            .search-box .search-field input {
+                font-size: 14px;
+            }
+
+            /* Search button full width at the bottom */
+            .search-box button {
+                width: 100% !important;
+                margin: 4px 0 0 0 !important;
+                border-radius: 999px;
+                padding: 10px 0 !important;
+                justify-content: center;
+            }
+        }
+        /* ===== MOBILE NAV WIDTH ONLY (NO EFFECT ON DESKTOP) ===== */
+
+
+        /* ===== MOBILE NAV: MOVE LEFT + MINIMIZE WIDTH ===== */
+        /* ===== MOBILE NAV WIDTH (FULL LIKE DESKTOP) ===== */
+        @media (max-width: 768px) {
+          .main-nav {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            left: 0 !important;
+            transform: none !important;
+          }
+        }
+
+        @media (max-width: 768px) {
+            .search-result-bar {   /* replace with your class */
+                max-width: 360px;
+                margin: 0 auto ;
+                border-radius: 0;
+            }
+        }
+        /* Mobile filter slider line fix */
+        @media (max-width: 768px) {
+          .range-slider {
+            position: relative;
+            width: 100%;
+            padding-top: 20px;      /* space above line */
+          }
+
+          .range-slider .slider-track {
+            position: absolute;
+            top: 28px;              /* ADJUST LINE HEIGHT */
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #22c55e;   /* green line */
+            border-radius: 10px;
+          }
+        }
+        /* Mobile-only range slider styling (non-conflicting) */
+        .range-slider-mobile{
+          position: relative;
+          width: 100%;
+          max-width: 12rem; /* matches w-72 */
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0.25rem auto;
+        }
+        .range-slider-mobile input[type=range]{
+          -webkit-appearance: none;
+          appearance: none;
+          pointer-events: none;
+          position: absolute;
+          width: 100%;
+          height: 24px;
+          background: transparent;
+          margin: 0;
+        }
+        .range-slider-mobile input[type=range]::-webkit-slider-thumb{
+          -webkit-appearance: none;
+          appearance: none;
+          width: 18px;
+          height: 18px;
+          border-radius: 9999px;
+          background: white;
+          border: 4px solid #34D399;
+          box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+          pointer-events: auto;
+          cursor: pointer;
+        }
+        .range-slider-mobile input[type=range]::-moz-range-thumb{
+          width: 18px; height: 18px; border-radius: 50%;
+          background: white; border: 4px solid #34D399;
+          cursor: pointer;
+        }
+
+        /* Background track */
+        .range-slider-mobile .slider-track-mobile{
+          position: absolute;
+          height: 6px;
+          width: 100%;
+          background: #E6E6E6;
+          border-radius: 9999px;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 1;
+        }
+
+        /* Filled range between thumbs */
+        .range-slider-mobile .slider-range-mobile{
+          position: absolute;
+          height: 6px;
+          background: #34D399;
+          border-radius: 9999px;
+          top: 50%;
+          transform: translateY(-50%);
+
+          /* ensure the green bar sits under thumbs visually but stops before edges */
+          z-index: 1;
+          /* small horizontal inset to keep line out of thumb centers */
+          margin-left: 9px;   /* half thumb size */
+          margin-right: 9px;  /* half thumb size */
+        }
+
+        /* ensure thumbs sit above the range */
+        .range-slider-mobile input[type=range]::-webkit-slider-thumb{
+          z-index: 4;
+        }
+        .range-slider-mobile input[type=range]::-moz-range-thumb{
+          z-index: 4;
+        }
+
+
+        /* small responsive text under slider */
+        .mobile-labels { font-size: 0.9rem; }
+        .mobile-panel-card {
+          width: 100%;
+          max-width: 18rem; /* match slider width */
+          margin: 0.5rem auto;
+          background: white;
+          border-radius: 1rem;
+          padding: 0.75rem;
+          box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        /* Filled green range between thumbs, NOT under the dots */
+        .range-slider-mobile .slider-range-mobile{
+          position: absolute;
+          height: 6px;
+          background: #34D399;
+          border-radius: 9999px;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 1;
+
+          /* prevent line from entering the thumb area */
+          margin-left: 9px;
+          margin-right: 9px;
+        }
+
+
+/* >>> pagination added by assistant >>> */
+
+/* ========== Pagination styles (added) ========== */
+/* Pagination wrapper - centers the pill above footer */
+/* ---------- Pagination styles (append to style.css) ---------- */
+.pagination-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 20px; /* space above footer */
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 18px;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+  gap: 12px;
+  min-width: 300px;
+  align-items: center;
+}
+
+.pagination .page-arrow {
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform .12s ease, background .12s ease;
+}
+
+.pagination .page-arrow:hover {
+  transform: translateY(-2px);
+}
+
+.page-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.page-list .page-num {
+  min-width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background: linear-gradient(180deg,#fff,#fff);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: all .12s ease;
+}
+
+.page-list .page-num:hover {
+  transform: translateY(-2px);
+}
+
+/* active page style (black bordered square like screenshot) */
+.page-list .page-num.active {
+  background: #fff;
+  border-color: #111;
+  box-shadow: none;
+  border-radius: 6px;
+  color: #111;
+}
+
+/* muted page numbers */
+.page-list .page-num:not(.active) {
+  color: #0b6860; /* teal-ish like screenshot */
+}
+
+/* ellipsis style */
+.page-list .ellipsis {
+  color: #4b5563;
+  font-size: 18px;
+}
+
+/* Responsive tweak */
+@media (max-width: 480px) {
+  .pagination {
+    padding: 10px 12px;
+    gap: 8px;
+    min-width: 240px;
+  }
+  .page-list .page-num { min-width: 34px; height: 34px; }
+}
+
+     </style>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> -->
+    
+</head>
+<body class="bg-gray-50">
+     <!-- Header Navigation -->
+<section class="hero-section relative">
+
+    <!-- NAVIGATION INSIDE HERO -->
+    <!-- CHANGES: removed the header's z-20 so it doesn't create a competing stacking context.
+         The fixed .main-nav keeps its z-index (and we added a tiny CSS rule above to ensure it's very high). -->
+    <header class="relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+             <div  class="hidden md:flex fixed top-0 inset-x-0  mx-auto max-w-7xl flex justify-between items-center h-16 sm:h-20 bg-white rounded-b-2xl sm:rounded-b-3xl shadow-sm px-4 sm:px-6 lg:px-10 z-50 main-nav">
+
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-2">
+                        <div>
+                            <img src="images/logo.png">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav
+                  class="flex items-center 
+                         space-x-2 sm:space-x-4 md:space-x-8
+                         text-[10px] sm:text-xs md:text-base">
+                  <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">home</a>
+                  <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">Become a Partner</a>
+                  <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition dropdown-arrow">Services</a>
+                  <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">My bookings</a>
+                  <a href="#" class="text-gray-700 hover:text-blue-600 font-medium transition">Contact Us</a>
+                </nav>
+
+                <!-- Login Button --> 
+                <button class="bg-gradient-to-r from-green-400 to-green-500 text-white px-8 py-3 rounded-full font-semibold hover:from-green-500 hover:to-green-600 transition shadow-md">
+                    LOGIN/SIGNUP
+                </button>
+            </div>
+            <div
+      class="md:hidden fixed top-0 inset-x-0 mx-auto flex items-center justify-between h-14 bg-white shadow-sm px-4 z-50 main-nav">
+      <!-- logo -->
+      <div class="flex items-center">
+        <img src="images/logo.png" alt="logo" class="h-8"/>
+      </div>
+
+      <!-- hamburger -->
+      <button id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileMenu"
+              class="p-2 rounded-md focus:outline-none" onclick="toggleMobileMenu()">
+        <!-- simple hamburger -->
+        <svg id="hamburgerIcon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile full-screen menu overlay (hidden by default) -->
+  <div id="mobileMenu" class="fixed inset-0 z-60 hidden">
+    <!-- semi-transparent backdrop -->
+    <div id="mobileMenuBackdrop" class="absolute inset-0 bg-black/40" onclick="toggleMobileMenu()"></div>
+
+    <!-- sliding panel -->
+    <div class="absolute top-10 left-1/2 transform -translate-x-1/2 w-[92%] bg-white rounded-xl shadow-lg p-6 max-w-sm animate-slide-down">
+      <nav class="flex flex-col gap-4">
+        <a href="#" class="text-gray-700 font-medium text-lg">Home</a>
+        <a href="#" class="text-gray-700 font-medium text-lg">Become a Partner</a>
+        <a href="#" class="text-gray-700 font-medium text-lg">Services</a>
+        <a href="#" class="text-gray-700 font-medium text-lg">My bookings</a>
+        <a href="#" class="text-gray-700 font-medium text-lg">Contact Us</a>
+
+        <div class="border-t mt-2 pt-4"></div>
+
+        <!-- big login button -->
+        <button class="mt-3 w-full bg-gradient-to-r from-green-400 to-green-500 text-white px-6 py-3 rounded-full font-semibold shadow-md">
+          LOGIN/SIGNUP
+        </button>
+      </nav>
+    </div>
+        </div>
+    </header>
+
+    <!-- BIG KASHMIR TEXT BEHIND -->
+    <div class="absolute inset-0 flex items-center justify-center z-20 pointer-events-none">
+        <h1 class="hero-title font-bold text-white opacity-30  tracking-[0.4em] text-center px-4">
+             KASHMIR
+        </h1>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <!-- CHANGES: lowered the search container z-index so it will scroll behind the fixed navbar.
+         We intentionally keep mt-24 and padding-top to preserve spacing across breakpoints. -->
+    <div class="relative z-0 max-w-6xl mx-auto px-4 mt-24 w-full" style="padding-top: 8%;">
+        <div class="bg-white rounded-full shadow-2xl search-box-shadow p-3 search-box w-full">
+
+            <!-- Location -->
+            <div class="flex items-center px-6 border-r border-gray-200  search-field">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <input type="text" placeholder="Kerala, India" value="Kerala, India" class="outline-none text-gray-700 font-medium w-full bg-transparent">
+            </div>
+
+            <!-- Check-In -->
+            <div class="flex items-center px-6 border-r border-gray-200  search-field">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+                </svg>
+                <input type="text" placeholder="Check-In" class="outline-none text-gray-700 font-medium w-full bg-transparent">
+            </div>
+
+            <!-- Check-Out -->
+            <div class="flex items-center px-6 border-r border-gray-200 search-field">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/>
+                </svg>
+
+                <input type="text" placeholder="Check-Out" class="outline-none text-gray-700 font-medium w-full bg-transparent">
+            </div>
+
+            <!-- Guests -->
+            <div class="flex items-center px-6 border-r border-gray-200  search-field">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <input type="text" placeholder="Guests" class="outline-none text-gray-700 font-medium w-full bg-transparent">
+            </div>
+
+            <!-- Price -->
+            <div class="flex items-center px-6 border-r border-gray-200 search-field">
+                <svg class="w-6 h-6 text-green-500 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                </svg>
+                <input type="text" placeholder="Price" class="outline-none text-gray-700 font-medium w-full bg-transparent">
+            </div>
+
+            <!-- Search Button -->
+            <button class="bg-gradient-to-r from-green-400 to-green-500 text-white px-10 py-4 rounded-full font-semibold hover:from-green-500 hover:to-green-600 transition shadow-lg ml-2 flex-shrink-0 ">
+                Search here
+            </button>
+        </div>
+    </div>
+
+</section>
+<!-- filter  -->
+<!-- filter  -->
+ <div id="desktopFilters" class="hidden md:block">
+<div class="bg-white rounded-lg shadow-sm p-4 text-gray-500 search-result-bar">
+  <section class="max-w-7xl px-4 sm:px-6 lg:px-6 py-3">
+
+    <!-- one row: Filter + desktop filters + mobile All button -->
+    <div class="flex items-center border-b pb-3 justify-between">
+      
+      <!-- left side: Filter + Budget/Duration/Rating (desktop) -->
+      <div class="flex items-center gap-6">
+        <h2 class="text-xl font-semibold text-gray-900">
+          Filter
+        </h2>
+
+        <!-- desktop filters -->
+        <div id="filterControls" class="hidden md:flex items-center gap-6 justify-start">
+
+          <span class="border-l h-5"></span>
+
+          <!-- Budget -->
+          <div class="relative inline-block">
+            <button
+              type="button"
+              class="flex items-center hover:text-black transition"
+              onclick="toggleDropdown('budgetDropdown')">
+              Budget
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+              </svg>
+            </button>
+
+            <div id="budgetDropdown"
+                 class="absolute left-1/2 -translate-x-1/2 mt-3 w-72 bg-white rounded-2xl shadow-lg p-4 z-30 hidden">
+             
+    <div class="flex justify-center items-center mb-3">
+      <span class="text-base font-semibold text-gray-900">Budget</span>
+      <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"/>
+      </svg>
+    </div>
+
+    <!-- Slider -->
+    <div class="range-slider mx-auto w-full flex justify-center">
+
+      <div class="slider-track"></div>
+      <div id="budgetTrack" class="slider-range"></div>
+
+      <input type="range" id="minBudget" min="2000" max="10000" value="2000"
+             oninput="updateBudgetSlider()">
+      <input type="range" id="maxBudget" min="2000" max="10000" value="10000"
+             oninput="updateBudgetSlider()">
+    </div>
+
+    <!-- Labels -->
+    <div class="flex justify-between text-base mt-2 font-medium text-gray-800">
+
+      <span id="minBudgetLabel">₹2,000</span>
+      <span id="maxBudgetLabel">₹10,000</span>
+    </div>
+    </div>
+
+
+            </div>
+          </div>
+
+          <span class="border-l h-5"></span>
+
+          <!-- Duration -->
+          <!-- Duration dropdown wrapper -->
+           <!-- Duration dropdown wrapper -->
+<div class="relative inline-block">
+  <!-- Trigger button -->
+  <button type="button"
+          class="flex items-center gap-1 hover:text-black transition"
+          onclick="toggleDropdown('durationDropdown')">
+      Duration (in Nights)
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+      </svg>
+  </button>
+
+  <!-- Dropdown -->
+  <div id="durationDropdown"
+       class="absolute left-1/2 -translate-x-1/2 mt-3 w-72 bg-white rounded-2xl shadow-lg p-4 z-30 hidden">
+
+    <div class="flex justify-center items-center mb-3">
+      <span class="text-base font-semibold text-gray-900">Duration (in Nights)</span>
+      <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"/>
+      </svg>
+    </div>
+
+    <!-- Slider -->
+    <div class="range-slider">
+      <div class="slider-track"></div>
+      <div id="durationTrack" class="slider-range"></div>
+
+      <input type="range" id="minDuration" min="2" max="14" value="2"
+             oninput="updateDurationSlider()">
+      <input type="range" id="maxDuration" min="2" max="14" value="14"
+             oninput="updateDurationSlider()">
+    </div>
+
+    <!-- Labels -->
+    <div class="flex justify-between text-xs mt-2 font-medium text-gray-800">
+      <span id="minDurationLabel">2N</span>
+      <span id="maxDurationLabel">14N</span>
+    </div>
+  </div>
+</div>
+
+
+          <span class="border-l h-5"></span>
+
+          <!-- Rating -->
+          <div class="relative inline-block">
+            <button type="button"
+                    class="flex items-center gap-1 hover:text-black transition"
+                    onclick="toggleDropdown('ratingDropdown')">
+              Rating
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+              </svg>
+            </button>
+
+            <div id="ratingDropdown"
+                 class="absolute left-1/2 -translate-x-1/2 mt-3 w-40 bg-white rounded-2xl shadow-lg p-4 z-30 hidden">
+              <!-- existing Rating content -->
+               <h4 class="text-sm font-semibold text-gray-900 mb-2">Rating</h4>
+
+   
+    <div class="flex justify-center items-center mb-3">
+      <span class="text-base font-semibold text-gray-900">Rating</span>
+      <svg class="w-4 h-4 ml-1" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z"/>
+      </svg>
+    </div>
+
+    <!-- Checkboxes -->
+    <div class="space-y-2 text-lg font-semibold text-gray-900">
+        <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="rating" value="3"
+               class="h-4 w-4 border-gray-400 rounded">
+        <span>3 &#9733;</span>
+      </label>
+
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="rating" value="4"
+               class="h-4 w-4 border-gray-400 rounded">
+        <span>4 &#9733;</span>
+      </label>
+
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input type="checkbox" name="rating" value="5"
+               class="h-4 w-4 border-gray-400 rounded">
+        <span>5 &#9733;</span>
+      </label>
+    </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+      <!-- right side: mobile "All" button -->
+      <button
+        type="button"
+        class="md:hidden flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-800 text-white text-sm"
+        onclick="toggleMobileFilters()">
+        <span class="flex flex-col justify-between h-4">
+          <span class="w-4 h-[2px] bg-white"></span>
+          <span class="w-4 h-[2px] bg-white"></span>
+          <span class="w-4 h-[2px] bg-white"></span>
+        </span>
+        <span class="font-semibold">All</span>
+      </button>
+    </div>
+
+  </section>
+</div>
+</div>
+
+ 
+<!-- MOBILE FILTER ACCORDION - visible only on small screens -->
+<div class="md:hidden px-4">
+
+  <!-- Header: Filter title + All button -->
+  <div class="bg-white rounded-lg shadow-sm p-4 mb-3">
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-semibold">Filter</h3>
+
+      <!-- ALL button: toggles open/close for all panels -->
+      <button id="toggleAllBtn"
+              class="inline-flex items-center gap-2 bg-slate-800 text-white px-3 py-1 rounded-lg"
+              aria-expanded="false"
+              onclick="toggleMobileFilters()">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        All
+      </button>
+    </div>
+  </div>
+
+  <!-- Accordion container -->
+  <div id="mobileAccordion" class="space-y-3  md:hidden hidden">
+
+    
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <button class="w-full text-left px-4 py-3 flex items-center justify-between"
+              data-accordion-header="budget"
+              onclick="togglePanel('budget')">
+        <span class="font-medium">Budget</span>
+        <svg class="w-5 h-5 transform transition-transform" id="icon-budget" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+        </svg>
+      </button> 
+
+       
+
+     
+        <!-- BUDGET PANEL (mobile-specific IDs) -->
+<div id="panel-budget" class="px-4 pb-4 hidden">
+  <div class="mobile-panel-card">
+    <div class="flex justify-center items-center mb-2">
+      <span class="text-base font-semibold text-gray-900">Budget</span>
+    </div>
+
+    <div class="range-slider-mobile" aria-hidden="false">
+      <div class="slider-track-mobile"></div>
+      <div id="budgetRangeMobile" class="slider-range-mobile"></div>
+
+      <!-- two layered inputs, top one will receive pointer events -->
+      <input type="range" id="minBudgetMobile" min="2000" max="10000" value="2000"
+             oninput="updateBudgetSliderMobile()" />
+      <input type="range" id="maxBudgetMobile" min="2000" max="10000" value="10000"
+             disabled/>
+    </div>
+
+    <div class="flex justify-between text-sm mt-2 font-medium text-gray-800 mobile-labels">
+      <span id="minBudgetLabelMobile">₹2,000</span>
+      <span id="maxBudgetLabelMobile">₹10,000</span>
+    </div>
+  </div>
+</div>
+
+
+
+      </div>
+    </div>
+
+    <!-- ***** DURATION PANEL ***** -->
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <button class="w-full text-left px-4 py-3 flex items-center justify-between"
+              data-accordion-header="duration"
+              onclick="togglePanel('duration')">
+        <span class="font-medium">Duration (in Nights)</span>
+        <svg class="w-5 h-5 transform transition-transform" id="icon-duration" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+        </svg>
+      </button>
+
+        <!-- DURATION PANEL (mobile-specific IDs) -->
+<div id="panel-duration" class="px-4 pb-4 hidden">
+  <div class="mobile-panel-card">
+    <div class="flex justify-center items-center mb-2">
+      <span class="text-base font-semibold text-gray-900">Duration (in Nights)</span>
+    </div>
+
+    <div class="range-slider-mobile" aria-hidden="false">
+      <div class="slider-track-mobile"></div>
+      <div id="durationRangeMobile" class="slider-range-mobile"></div>
+
+      <input type="range" id="minDurationMobile" min="2" max="14" value="2"
+             oninput="updateDurationSliderMobile()" />
+      <input type="range" id="maxDurationMobile" min="2" max="14" value="14"
+             disabled />
+    </div>
+
+    <div class="flex justify-between text-sm mt-2 font-medium text-gray-800 mobile-labels">
+      <span id="minDurationLabelMobile">2N</span>
+      <span id="maxDurationLabelMobile">14N</span>
+    </div>
+  </div>
+
+      </div>
+    </div>
+
+    <!-- ***** RATING PANEL ***** -->
+    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+      <button class="w-full text-left px-4 py-3 flex items-center justify-between"
+              data-accordion-header="rating"
+              onclick="togglePanel('rating')">
+        <span class="font-medium">Rating</span>
+        <svg class="w-5 h-5 transform transition-transform" id="icon-rating" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+        </svg>
+      </button>
+
+      <div id="panel-rating" class="px-4 pb-4 hidden">
+        <div class="space-y-3 text-base text-gray-900">
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" name="rating" value="3" class="h-4 w-4 border-gray-400 rounded">
+            <span class="font-medium">3 &#9733;</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" name="rating" value="4" class="h-4 w-4 border-gray-400 rounded">
+            <span class="font-medium">4 &#9733;</span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" name="rating" value="5" class="h-4 w-4 border-gray-400 rounded">
+            <span class="font-medium">5 &#9733;</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+
+
+     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-3 mb-2">
+            <!-- Card 1: Kashmir Package -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/kashmir.png" alt="Kashmir Package" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-gray-900">Kashmir Package</h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar – Gulmarg – Pahalgam – Sonamarg</p>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Adventure & Nature -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto ">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/adventure.png" alt="Adventure & Nature" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900">Adventure & Nature</h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar → Doodhpathri → Yusmarg → Gulmarg → Srinagar</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: offbeat & Scenic -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 max-w-sm mx-auto">
+    <div class="relative h-52 overflow-hidden">
+        <!-- replace with your own image if needed -->
+        <img
+            src="images/offbeat.png"
+            alt="Offbeat & Scenic"
+            class="w-full h-full object-cover"
+        >
+    </div>
+
+    <div class="p-5">
+        <!-- Title + Rating -->
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xl font-bold text-gray-900">Offbeat &amp; Scenic</h3>
+            <div class="flex items-center gap-1">
+                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                    />
+                </svg>
+                <span class="text-sm font-semibold text-gray-700">4.5</span>
+            </div>
+        </div>
+
+        <!-- Route text -->
+        <p class="text-sm text-gray-600 mb-4">
+            Srinagar → Gurez Valley → Dawar →   Tulail → Razdan Pass -> Srinagar
+        </p>
+
+        <!-- Icons row: 5N/4D | 8 Members | B / L / D -->
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"
+                    />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">8 Members</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+            </div>
+        </div>
+
+        <!-- Camper / Hotel badges -->
+        <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Camper</span>
+            </div>
+
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+                    />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Hotel</span>
+            </div>
+        </div>
+
+        <!-- Footer price bar -->
+        <div class="border-t pt-4 flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-700">Total Price</span>
+            <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4: Winter Wonderland -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/winter.png" alt="Kashmir Package" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900">Winter Wonderland</h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar – Gulmarg – Pahalgam – Srinagar</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+           <!-- Card 5: Lakes & Meadows -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/lake.png" alt="Adventure & Nature" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900"> Lakes & Meadows </h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar → Manasbal Lake  → Wular Lake → Gurez Valley → Srinagar</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Card 6: Romantic & Honeymoon -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 max-w-sm mx-auto ">
+    <div class="relative h-52 overflow-hidden">
+        <!-- replace with your own image if needed -->
+        <img
+            src="images/romantic.png"
+            alt="Offbeat & Scenic"
+            class="w-full h-full object-cover"
+        >
+    </div>
+
+    <div class="p-5">
+        <!-- Title + Rating -->
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xl font-bold text-gray-900"> Romantic &amp; Honeymoon </h3>
+            <div class="flex items-center gap-1">
+                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                    />
+                </svg>
+                <span class="text-sm font-semibold text-gray-700">4.5</span>
+            </div>
+        </div>
+
+        <!-- Route text -->
+        <p class="text-sm text-gray-600 mb-4">
+            Srinagar → Gulmarg → pahalgam → Sonamarg
+        </p>
+
+        <!-- Icons row: 5N/4D | 8 Members | B / L / D -->
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"
+                    />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">8 Members</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+            </div>
+        </div>
+
+        <!-- Camper / Hotel badges -->
+        <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Camper</span>
+            </div>
+
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+                    />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Hotel</span>
+            </div>
+        </div>
+
+        <!-- Footer price bar -->
+        <div class="border-t pt-4 flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-700">Total Price</span>
+            <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+        </div>
+    </div>
+</div>
+
+
+<!-- Card 1: Kashmir Package -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/kashmir.png" alt="Kashmir Package" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900">Kashmir Package</h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar – Gulmarg – Pahalgam – Sonamarg</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Adventure & Nature -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto ">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/adventure.png" alt="Adventure & Nature" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900">Adventure & Nature</h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar → Doodhpathri → Yusmarg → Gulmarg → Srinagar</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: offbeat & Scenic -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 max-w-sm mx-auto">
+    <div class="relative h-52 overflow-hidden">
+        <!-- replace with your own image if needed -->
+        <img
+            src="images/offbeat.png"
+            alt="Offbeat & Scenic"
+            class="w-full h-full object-cover"
+        >
+    </div>
+
+    <div class="p-5">
+        <!-- Title + Rating -->
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xl font-bold text-gray-900">Offbeat &amp; Scenic</h3>
+            <div class="flex items-center gap-1">
+                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                    />
+                </svg>
+                <span class="text-sm font-semibold text-gray-700">4.5</span>
+            </div>
+        </div>
+
+        <!-- Route text -->
+        <p class="text-sm text-gray-600 mb-4">
+            Srinagar → Gurez Valley → Dawar →   Tulail → Razdan Pass -> Srinagar
+        </p>
+
+        <!-- Icons row: 5N/4D | 8 Members | B / L / D -->
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"
+                    />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">8 Members</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+            </div>
+        </div>
+
+        <!-- Camper / Hotel badges -->
+        <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Camper</span>
+            </div>
+
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+                    />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Hotel</span>
+            </div>
+        </div>
+
+        <!-- Footer price bar -->
+        <div class="border-t pt-4 flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-700">Total Price</span>
+            <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+        </div>
+    </div>
+</div>
+
+<!-- Card 4: Winter Wonderland -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/winter.png" alt="Kashmir Package" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900">Winter Wonderland</h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar – Gulmarg – Pahalgam – Srinagar</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+           <!-- Card 5: Lakes & Meadows -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow max-w-sm mx-auto">
+                <div class="h-52 overflow-hidden">
+                    <img src="images/lake.png" alt="Adventure & Nature" class="w-full h-full object-cover">
+                </div>
+                <div class="p-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xl font-bold text-gray-900"> Lakes & Meadows </h3>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-gray-700">4.5</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">Srinagar → Manasbal Lake  → Wular Lake → Gurez Valley → Srinagar</p>
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-700 font-medium">8 Members</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                        <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Camper</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                            <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                            </svg>
+                            <span class="text-xs font-medium text-green-700">Hotel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t pt-4 flex items-center justify-between">
+                        <span class="text-sm font-medium text-gray-700">Total Price</span>
+                        <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Card 6: Romantic & Honeymoon -->
+<div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 max-w-sm mx-auto">
+    <div class="relative h-52 overflow-hidden">
+        <!-- replace with your own image if needed -->
+        <img
+            src="images/romantic.png"
+            alt="Offbeat & Scenic"
+            class="w-full h-full object-cover"
+        >
+    </div>
+
+    <div class="p-5">
+        <!-- Title + Rating -->
+        <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xl font-bold text-gray-900"> Romantic &amp; Honeymoon </h3>
+            <div class="flex items-center gap-1">
+                <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                    />
+                </svg>
+                <span class="text-sm font-semibold text-gray-700">4.5</span>
+            </div>
+        </div>
+
+        <!-- Route text -->
+        <p class="text-sm text-gray-600 mb-4">
+            Srinagar → Gulmarg → pahalgam → Sonamarg
+        </p>
+
+        <!-- Icons row: 5N/4D | 8 Members | B / L / D -->
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">5N/4D</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"
+                    />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">8 Members</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-sm text-gray-700 font-medium">B / L / D</span>
+            </div>
+        </div>
+
+        <!-- Camper / Hotel badges -->
+        <div class="flex items-center gap-3 mb-4">
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V8a2 2 0 00-2-2h-5L9 4H4zm7 5a1 1 0 10-2 0v1H8a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V9z"
+                          clip-rule="evenodd" />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Camper</span>
+            </div>
+
+            <div class="flex items-center gap-2 bg-green-50 px-3 py-1.5 rounded-md">
+                <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                        d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+                    />
+                </svg>
+                <span class="text-xs font-medium text-green-700">Hotel</span>
+            </div>
+        </div>
+
+        <!-- Footer price bar -->
+        <div class="border-t pt-4 flex items-center justify-between">
+            <span class="text-sm font-medium text-gray-700">Total Price</span>
+            <span class="text-xl font-bold text-gray-900">₹ 4,999</span>
+        </div>
+    </div>
+</div>
+     </div>
+
+<nav class="pagination-wrapper" aria-label="Pagination">
+  <div class="pagination">
+    <button class="page-arrow" data-dir="prev" aria-label="Previous page">&lt;</button>
+
+    <ul class="page-list" role="list">
+      <li><button class="page-num" data-page="1">1</button></li>
+      <li><button class="page-num active" data-page="2">2</button></li>
+      <li><button class="page-num" data-page="3">3</button></li>
+      <li class="ellipsis">…</li>
+      <li><button class="page-num" data-page="5">5</button></li>
+    </ul>
+
+    <button class="page-arrow" data-dir="next" aria-label="Next page">&gt;</button>
+  </div>
+</nav>
+
+
+
+
+<!-- ========================================
+     FOOTER SECTION
+     ======================================== -->
+
+
+<div class="footer">
+    <div class="footer-container">
+        <div class="footer-left">
+            <div class="footer-logo">
+                <div class="footer-logo-icon">
+                    <image src="images/Container.png"></image></div>
+                <!-- <span>travelkeet</span> -->
+            </div>
+            <p class="footer-description">
+                In an industry witnessing expected growth, Travelkeet is truly carving a name for itself by adding value to enjoyable vacation destinations. We are not just building tourism facilities; we're creating experiences!
+            </p>
+        </div>
+
+
+        <div class="footer-right">
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="vehicles.html">Our Vehicles</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#blogs">Blogs</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#campervan">Campervan</a></li>
+                    <li><a href="#cfc">CFC</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2024 Copyright: Travelkeet
+    </div>
+</div>
+
+<script>
+    
+  function toggleBudgetDropdown() {
+    const dropdown = document.getElementById('budgetDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+
+  function updateBudgetSlider() {
+    const minInput = document.getElementById('minBudget');
+    const maxInput = document.getElementById('maxBudget');
+    const track    = document.getElementById('budgetTrack');
+    const minLabel = document.getElementById('minBudgetLabel');
+    const maxLabel = document.getElementById('maxBudgetLabel');
+
+    let minVal = parseInt(minInput.value);
+    let maxVal = parseInt(maxInput.value);
+
+    // prevent overlap
+    if (minVal > maxVal - 1000) {
+      minVal = maxVal - 1000;
+      minInput.value = minVal;
+    }
+    if (maxVal < minVal + 1000) {
+      maxVal = minVal + 1000;
+      maxInput.value = maxVal;
+    }
+
+    const min = parseInt(minInput.min);
+    const max = parseInt(minInput.max);
+
+    const percentMin = ((minVal - min) / (max - min)) * 100;
+    const percentMax = ((maxVal - min) / (max - min)) * 100;
+
+    track.style.left  = percentMin + "%";
+    track.style.right = (100 - percentMax) + "%";
+
+    minLabel.textContent = "₹" + minVal.toLocaleString("en-IN");
+    maxLabel.textContent = "₹" + maxVal.toLocaleString("en-IN");
+  }
+
+  // init once
+  document.addEventListener("DOMContentLoaded", updateBudgetSlider);
+
+  function toggleRatingDropdown() {
+    const dropdown = document.getElementById('ratingDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+
+  function toggleMobileFilters() {
+    const panel = document.getElementById('mobileFilterPanel');
+    panel.classList.toggle('hidden');
+  }
+  // already-used function (if you don't have it yet, add this)
+  function toggleDropdown(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('hidden');
+  }
+
+  // show / hide the mobile list of filters
+  function toggleMobileFilters() {
+    const panel = document.getElementById('mobileFilters');
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+  }
+  function toggleDurationDropdown() {
+    const dropdown = document.getElementById('durationDropdown');
+    dropdown.classList.toggle('hidden');
+  }
+
+  function updateDurationSlider() {
+    const minInput = document.getElementById('minDuration');
+    const maxInput = document.getElementById('maxDuration');
+    const track    = document.getElementById('durationTrack');
+    const minLabel = document.getElementById('minDurationLabel');
+    const maxLabel = document.getElementById('maxDurationLabel');
+
+    let minVal = parseInt(minInput.value);
+    let maxVal = parseInt(maxInput.value);
+
+    // prevent overlap (min 1 night gap)
+    if (minVal > maxVal - 1) {
+      minVal = maxVal - 1;
+      minInput.value = minVal;
+    }
+    if (maxVal < minVal + 1) {
+      maxVal = minVal + 1;
+      maxInput.value = maxVal;
+    }
+
+    const min = parseInt(minInput.min);
+    const max = parseInt(minInput.max);
+
+    const percentMin = ((minVal - min) / (max - min)) * 100;
+    const percentMax = ((maxVal - min) / (max - min)) * 100;
+
+    track.style.left  = percentMin + "%";
+    track.style.right = (100 - percentMax) + "%";
+
+    minLabel.textContent = minVal + "N";
+    maxLabel.textContent = maxVal + "N";
+  }
+
+  // If you already have DOMContentLoaded for Budget, just add this line inside it:
+  document.addEventListener("DOMContentLoaded", function () {
+    updateDurationSlider();   // plus your updateBudgetSlider();
+  });
+/* ----- Accordion behavior (mobile-only) ----- */
+const panels = ['budget','duration','rating'];
+
+/* toggle single panel */
+function togglePanel(name) {
+  const panel = document.getElementById('panel-' + name);
+  const icon  = document.getElementById('icon-' + name);
+
+  const isHidden = panel.classList.contains('hidden');
+
+  // If opening a specific panel, close others (optional behavior)
+  panels.forEach(p => {
+    const pEl = document.getElementById('panel-' + p);
+    const iEl = document.getElementById('icon-' + p);
+    if (p === name && isHidden) {
+      pEl.classList.remove('hidden');
+      iEl.classList.add('rotate-180'); // flip chevron down
+    } else {
+      pEl.classList.add('hidden');
+      iEl.classList.remove('rotate-180');
+    }
+  });
+
+  // update "All" button aria/appearance
+  const allBtn = document.getElementById('toggleAllBtn');
+  if (panels.every(p => !document.getElementById('panel-' + p).classList.contains('hidden'))) {
+    allBtn.setAttribute('aria-expanded','true');
+  } else {
+    allBtn.setAttribute('aria-expanded','false');
+  }
+}
+
+/* toggle all panels (open/close) */
+document.getElementById('toggleAllBtn').addEventListener('click', function () {
+  const opening = this.getAttribute('aria-expanded') === 'false';
+  panels.forEach(p => {
+    const pEl = document.getElementById('panel-' + p);
+    const iEl = document.getElementById('icon-' + p);
+    if (opening) {
+      pEl.classList.remove('hidden');
+      iEl.classList.add('rotate-180');
+    } else {
+      pEl.classList.add('hidden');
+      iEl.classList.remove('rotate-180');
+    }
+  });
+  this.setAttribute('aria-expanded', opening ? 'true' : 'false');
+});
+
+
+/* ----- Slider functions (re-used/adapted) ----- */
+function updateBudgetSlider() {
+  const minInput = document.getElementById('minBudget');
+  const maxInput = document.getElementById('maxBudget');
+  const track    = document.getElementById('budgetTrack');
+  const minLabel = document.getElementById('minBudgetLabel');
+  const maxLabel = document.getElementById('maxBudgetLabel');
+
+  let minVal = parseInt(minInput.value), maxVal = parseInt(maxInput.value);
+
+  if (minVal > maxVal - 1000) {
+    minVal = maxVal - 1000; minInput.value = minVal;
+  }
+  if (maxVal < minVal + 1000) {
+    maxVal = minVal + 1000; maxInput.value = maxVal;
+  }
+
+  const min = parseInt(minInput.min), max = parseInt(minInput.max);
+  const percentMin = ((minVal - min) / (max - min)) * 100;
+  const percentMax = ((maxVal - min) / (max - min)) * 100;
+
+  track.style.left  = percentMin + "%";
+  track.style.right = (100 - percentMax) + "%";
+
+  minLabel.textContent = "₹" + minVal.toLocaleString("en-IN");
+  maxLabel.textContent = "₹" + maxVal.toLocaleString("en-IN");
+}
+
+function updateDurationSlider() {
+  const minInput = document.getElementById('minDuration');
+  const maxInput = document.getElementById('maxDuration');
+  const track    = document.getElementById('durationTrack');
+  const minLabel = document.getElementById('minDurationLabel');
+  const maxLabel = document.getElementById('maxDurationLabel');
+
+  let minVal = parseInt(minInput.value), maxVal = parseInt(maxInput.value);
+
+  if (minVal > maxVal - 1) {
+    minVal = maxVal - 1; minInput.value = minVal;
+  }
+  if (maxVal < minVal + 1) {
+    maxVal = minVal + 1; maxInput.value = maxVal;
+  }
+
+  const min = parseInt(minInput.min), max = parseInt(minInput.max);
+  const percentMin = ((minVal - min) / (max - min)) * 100;
+  const percentMax = ((maxVal - min) / (max - min)) * 100;
+
+  track.style.left  = percentMin + "%";
+  track.style.right = (100 - percentMax) + "%";
+
+  minLabel.textContent = minVal + "N";
+  maxLabel.textContent = maxVal + "N";
+}
+
+/* init sliders on mobile load */
+document.addEventListener('DOMContentLoaded', function () {
+  updateBudgetSlider();
+  updateDurationSlider();
+});
+  // list all dropdown panel IDs here (must match your HTML ids)
+  const DROPDOWN_IDS = ['budgetDropdown', 'durationDropdown', 'ratingDropdown'];
+
+  /**
+   * Toggle behaviour:
+   * - Clicking a trigger closes ALL dropdowns first, then opens the clicked one (if it was closed).
+   * - This guarantees only one panel is visible at once.
+   */
+  function toggleDropdown(idToToggle) {
+    // normalize
+    const panels = DROPDOWN_IDS.map(id => document.getElementById(id)).filter(Boolean);
+
+    // if clicked id doesn't exist, do nothing
+    const target = document.getElementById(idToToggle);
+    if (!target) return;
+
+    const wasHidden = target.classList.contains('hidden');
+
+    // close all panels
+    panels.forEach(p => p.classList.add('hidden'));
+
+    // open clicked panel only if it was hidden (so clicking same trigger toggles it off)
+    if (wasHidden) {
+      target.classList.remove('hidden');
+    }
+  }
+
+  // Clicking outside any .relative.inline-block should close all dropdowns
+  document.addEventListener('click', function (e) {
+    // if click is NOT inside any dropdown wrapper (.relative.inline-block)
+    if (!e.target.closest('.relative.inline-block')) {
+      DROPDOWN_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+  });
+
+  // Optional: close all when pressing Escape
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      DROPDOWN_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+  });
+/* Utility to update a dual-range visual track and labels.
+   Expects:
+     - leftInput, rightInput: <input type="range"> elements
+     - trackEl: element that shows the selected range (.slider-range)
+     - leftLabel, rightLabel: elements showing numeric labels
+     - formatFn(v): optional formatter (e.g. for currency)
+*/
+function wireDualRange(leftInput, rightInput, trackEl, leftLabel, rightLabel, formatFn) {
+  formatFn = formatFn || (v => v);
+
+  function clampAndSync() {
+    let min = Number(leftInput.min) || 0;
+    let max = Number(leftInput.max) || 100;
+
+    let a = Number(leftInput.value);
+    let b = Number(rightInput.value);
+
+    // keep a <= b, if thumbs cross, clamp the moved one
+    if (a > b) {
+      // decide which one moved by comparing previous positions (use dataset)
+      // fallback: if left changed recently, set left = right
+      if (leftInput._lastChanged) {
+        a = b;
+        leftInput.value = a;
+      } else {
+        b = a;
+        rightInput.value = b;
+      }
+    }
+
+    // update labels
+    leftLabel.textContent = formatFn(a);
+    rightLabel.textContent = formatFn(b);
+
+    // compute percentage positions for track
+    const range = max - min || 1;
+    const leftPct = ((a - min) / range) * 100;
+    const rightPct = ((b - min) / range) * 100;
+
+    // set track left and width in percent
+    trackEl.style.left = leftPct + '%';
+    trackEl.style.width = (rightPct - leftPct) + '%';
+  }
+
+  // attach input listeners
+  leftInput.addEventListener('input', (e) => {
+    leftInput._lastChanged = true;
+    rightInput._lastChanged = false;
+    clampAndSync();
+  });
+  rightInput.addEventListener('input', (e) => {
+    rightInput._lastChanged = true;
+    leftInput._lastChanged = false;
+    clampAndSync();
+  });
+
+  // also initialize once
+  clampAndSync();
+
+  // expose a function to update programmatically if needed
+  return clampAndSync;
+}
+
+/* Budget wiring */
+(function() {
+  const left = document.getElementById('minBudget');
+  const right = document.getElementById('maxBudget');
+  const track = document.getElementById('budgetTrack');
+  const leftLabel = document.getElementById('minBudgetLabel');
+  const rightLabel = document.getElementById('maxBudgetLabel');
+
+  if (left && right && track && leftLabel && rightLabel) {
+    wireDualRange(left, right, track, leftLabel, rightLabel, v => '₹' + Number(v).toLocaleString());
+  }
+})();
+
+/* Duration wiring */
+(function() {
+  const left = document.getElementById('minDuration');
+  const right = document.getElementById('maxDuration');
+  const track = document.getElementById('durationTrack');
+  const leftLabel = document.getElementById('minDurationLabel');
+  const rightLabel = document.getElementById('maxDurationLabel');
+
+  if (left && right && track && leftLabel && rightLabel) {
+    wireDualRange(left, right, track, leftLabel, rightLabel, v => v + 'N');
+  }
+})();
+/* Live dual-range wiring for your sliders.
+   Works with your existing element IDs:
+   Budget:    #minBudget, #maxBudget, #budgetTrack, #minBudgetLabel, #maxBudgetLabel
+   Duration:  #minDuration, #maxDuration, #durationTrack, #minDurationLabel, #maxDurationLabel
+*/
+
+(function () {
+  // small helper: format rupee values
+  function formatRupee(v) {
+    return '₹' + Number(v).toLocaleString();
+  }
+
+  // generic dual-range updater
+  function wireDualRangeIds(leftId, rightId, trackId, leftLabelId, rightLabelId, formatter) {
+    const left = document.getElementById(leftId);
+    const right = document.getElementById(rightId);
+    const track = document.getElementById(trackId);
+    const leftLabel = document.getElementById(leftLabelId);
+    const rightLabel = document.getElementById(rightLabelId);
+
+    if (!left || !right || !track || !leftLabel || !rightLabel) return null;
+
+    // update function
+    function update() {
+      const min = Number(left.min || 0);
+      const max = Number(left.max || right.max || 100);
+      let a = Number(left.value);
+      let b = Number(right.value);
+
+      // enforce ordering: left cannot pass right
+      if (a > b) {
+        // if they cross, keep them at the same spot (snap left to right)
+        a = b;
+        left.value = a;
+      }
+
+      // update labels
+      leftLabel.textContent = (formatter ? formatter(a) : a);
+      rightLabel.textContent = (formatter ? formatter(b) : b);
+
+      // compute percentages relative to min..max
+      const range = (max - min) || 1;
+      const leftPct = ((a - min) / range) * 100;
+      const rightPct = ((b - min) / range) * 100;
+
+      // set track as percentage (left & width)
+      track.style.left = leftPct + '%';
+      track.style.width = (rightPct - leftPct) + '%';
+    }
+
+    // attach live handlers
+    left.addEventListener('input', update);
+    right.addEventListener('input', update);
+
+    // init
+    update();
+    return update;
+  }
+
+  // initialize when DOM ready
+  function init() {
+    // Budget
+    wireDualRangeIds(
+      'minBudget', 'maxBudget', 'budgetTrack',
+      'minBudgetLabel', 'maxBudgetLabel',
+      formatRupee
+    );
+
+    // Duration
+    wireDualRangeIds(
+      'minDuration', 'maxDuration', 'durationTrack',
+      'minDurationLabel', 'maxDurationLabel',
+      function (v) { return v + 'N'; }
+    );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+    const THUMB_PX=9;
+/* Mobile slider logic — unique IDs so desktop sliders are unaffected */
+
+/* Helper: clamp value */
+function clamp(v, a, b){ return Math.min(Math.max(v, a), b); }
+
+/* Update budget mobile track + labels */
+// function updateBudgetSliderMobile(){
+//   const minEl = document.getElementById('minBudgetMobile');
+//   const maxEl = document.getElementById('maxBudgetMobile');
+//   const track = document.getElementById('budgetRangeMobile');
+//   const minLabel = document.getElementById('minBudgetLabelMobile');
+//   const maxLabel = document.getElementById('maxBudgetLabelMobile');
+
+//   if(!minEl || !maxEl || !track) return;
+
+//   let min = parseInt(minEl.value, 10);
+//   let max = parseInt(maxEl.value, 10);
+
+  
+//   if(min > max - 100) { // keep 100 gap (adjust if you want)
+//     min = Math.min(min, max - 100);
+//     minEl.value = min;
+//   }
+//   if(max < min + 100) {
+//     max = Math.max(max, min + 100);
+//     maxEl.value = max;
+//   }
+
+//   const minVal = parseInt(minEl.min,10);
+//   const maxVal = parseInt(minEl.max,10);
+//   const range = maxVal - minVal;
+//   const leftPct = ((min - minVal) / range) * 100;
+//   const rightPct = ((max - minVal) / range) * 100;
+
+//   track.style.left = `calc(${leftPct}% + 9px)`;
+//   track.style.width = `calc(${rightPct - leftPct}% - 18px)`;
+
+
+//   const fmt = v => '₹' + v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+//   minLabel.textContent = fmt(min);
+//   maxLabel.textContent = fmt(max);
+// }
+
+function updateBudgetSliderMobile(){
+  const minEl = document.getElementById('minBudgetMobile');
+  const maxEl = document.getElementById('maxBudgetMobile');
+  const track = document.getElementById('budgetRangeMobile');
+
+  const minLabel = document.getElementById('minBudgetLabelMobile');
+  const maxLabel = document.getElementById('maxBudgetLabelMobile');
+
+  const min = parseInt(minEl.value);
+  const max = parseInt(maxEl.value); // FIXED right dot
+
+  const minVal = parseInt(minEl.min);
+  const maxVal = parseInt(minEl.max);
+  const range = maxVal - minVal;
+
+  const leftPct = ((min - minVal) / range) * 100;
+  const rightPct = ((max - minVal) / range) * 100;
+
+  track.style.left = `calc(${leftPct}% + ${THUMB_PX}px)`;
+  track.style.width = `calc(${rightPct - leftPct}% - ${THUMB_PX*2}px)`;
+
+  // update ONLY left label
+  minLabel.textContent = "₹" + min.toLocaleString("en-IN");
+
+  // keep right label fixed
+  maxLabel.textContent = "₹" + max.toLocaleString("en-IN");
+}
+
+/* Update duration mobile track + labels */
+// function updateDurationSliderMobile(){
+//   const minEl = document.getElementById('minDurationMobile');
+//   const maxEl = document.getElementById('maxDurationMobile');
+//   const track = document.getElementById('durationRangeMobile');
+//   const minLabel = document.getElementById('minDurationLabelMobile');
+//   const maxLabel = document.getElementById('maxDurationLabelMobile');
+
+//   if(!minEl || !maxEl || !track) return;
+
+//   let min = parseInt(minEl.value, 10);
+//   let max = parseInt(maxEl.value, 10);
+
+  
+//   if(min >= max) {
+//     min = Math.min(min, max - 1);
+//     minEl.value = min;
+//   }
+//   if(max <= min) {
+//     max = Math.max(max, min + 1);
+//     maxEl.value = max;
+//   }
+
+//   const minVal = parseInt(minEl.min,10);
+//   const maxVal = parseInt(minEl.max,10);
+//   const range = maxVal - minVal;
+//   const leftPct = ((min - minVal) / range) * 100;
+//   const rightPct = ((max - minVal) / range) * 100;
+
+//   track.style.left =`calc(${leftPct}% + 9px)`;
+//   track.style.width =`calc(${rightPct - leftPct}% - 18px)` ;
+
+//   minLabel.textContent = min + 'N';
+//   maxLabel.textContent = max + 'N';
+// }
+function updateDurationSliderMobile(){
+  const minEl = document.getElementById('minDurationMobile');
+  const maxEl = document.getElementById('maxDurationMobile');
+  const track = document.getElementById('durationRangeMobile');
+
+  const minLabel = document.getElementById('minDurationLabelMobile');
+  const maxLabel = document.getElementById('maxDurationLabelMobile');
+
+  const min = parseInt(minEl.value);
+  const max = parseInt(maxEl.value); // FIXED
+
+  const minVal = parseInt(minEl.min);
+  const maxVal = parseInt(minEl.max);
+  const range = maxVal - minVal;
+
+  const leftPct = ((min - minVal) / range) * 100;
+  const rightPct = ((max - minVal) / range) * 100;
+
+  track.style.left = `calc(${leftPct}% + ${THUMB_PX}px)`;
+  track.style.width = `calc(${rightPct - leftPct}% - ${THUMB_PX * 2}px)`;
+
+  minLabel.textContent = min + "N";
+  maxLabel.textContent = max + "N";
+}
+
+
+
+document.addEventListener('DOMContentLoaded', function(){
+  // initialize visual positions
+  updateBudgetSliderMobile();
+  updateDurationSliderMobile();
+
+  // Add pointer-events handling: allow top thumb to be draggable but also allow both
+  // When clicking near left/right we want the closest thumb to move: implement basic behavior
+  function bindTwoThumbInteraction(minId, maxId){
+    const minInput = document.getElementById(minId);
+    const maxInput = document.getElementById(maxId);
+    if(!minInput || !maxInput) return;
+    // allow both inputs to receive pointer events (they are layered)
+    minInput.style.pointerEvents = 'auto';
+    maxInput.style.pointerEvents = 'auto';
+
+    // On mousedown on track area, decide which thumb should move based on click position
+    const parent = minInput.parentElement;
+    parent.addEventListener('pointerdown', function(ev){
+      const rect = parent.getBoundingClientRect();
+      const clickPct = (ev.clientX - rect.left) / rect.width;
+      const minVal = Number(minInput.min), maxVal = Number(minInput.max);
+      const clickValue = Math.round(minVal + clickPct * (maxVal - minVal));
+      const a = Math.abs(clickValue - Number(minInput.value));
+      const b = Math.abs(clickValue - Number(maxInput.value));
+      if(a <= b){
+        minInput.value = clamp(clickValue, minVal, Number(maxInput.value) - (minId.includes('Duration') ? 1:100));
+      } else {
+        maxInput.value = clamp(clickValue, Number(minInput.value) + (minId.includes('Duration') ? 1:100), maxVal);
+      }
+      // trigger handlers
+      if(minId.includes('Budget')) updateBudgetSliderMobile();
+      else updateDurationSliderMobile();
+      ev.preventDefault();
+    });
+  }
+
+  bindTwoThumbInteraction('minBudgetMobile','maxBudgetMobile');
+  bindTwoThumbInteraction('minDurationMobile','maxDurationMobile');
+});
+
+
+ function toggleMobileMenu() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('mobileMenuBtn');
+    const icon = document.getElementById('hamburgerIcon');
+    if (!menu || !btn || !icon) return;
+
+    const isOpen = !menu.classList.contains('hidden');
+
+    if (isOpen) {
+      // close
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded','false');
+      // restore page scroll
+      document.documentElement.classList.remove('overflow-hidden');
+      // restore hamburger icon
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+    } else {
+      // open
+      menu.classList.remove('hidden');
+      btn.setAttribute('aria-expanded','true');
+      // prevent background scroll while menu open
+      document.documentElement.classList.add('overflow-hidden');
+      // change icon to X
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+    }
+  }
+
+  // ensure mobileMenu is above header on load (defensive)
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.getElementById('mobileMenu');
+    if (menu) {
+      // if your header uses z-50, ensure menu z is higher; this only changes inline style as fallback
+      const header = document.querySelector('.main-nav');
+      const headerZ = header ? parseInt(getComputedStyle(header).zIndex || 0, 10) : 0;
+      if (headerZ >= 60) menu.style.zIndex = headerZ + 10;
+    }
+  });
+ 
+  // Toggle mobile-only accordion and panels; also force-hide desktop dropdowns on mobile
+  function toggleMobileFilters() {
+    const accordion = document.getElementById('mobileAccordion');
+    const toggleBtn = document.getElementById('toggleAllBtn');
+    if (!accordion || !toggleBtn) return;
+
+    const isMobile = window.innerWidth < 768;
+    if (!isMobile) { // do nothing on desktop
+      accordion.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded','false');
+      return;
+    }
+
+    const desktopDropdownIds = ['budgetDropdown','durationDropdown','ratingDropdown'];
+    const isHidden = accordion.classList.contains('hidden');
+
+    if (isHidden) {
+      // open accordion and open all panels
+      accordion.classList.remove('hidden');
+      toggleBtn.setAttribute('aria-expanded','true');
+      desktopDropdownIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.dataset._backup = el.style.display || '';
+          el.style.display = 'none';
+        }
+      });
+      ['budget','duration','rating'].forEach(name=>{
+        document.getElementById('panel-' + name)?.classList.remove('hidden');
+        document.getElementById('icon-' + name)?.classList.add('rotate-180');
+      });
+    } else {
+      // hide accordion and collapse panels, restore desktop dropdowns
+      accordion.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded','false');
+      desktopDropdownIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.display = el.dataset._backup || '';
+          delete el.dataset._backup;
+        }
+      });
+      ['budget','duration','rating'].forEach(name=>{
+        document.getElementById('panel-' + name)?.classList.add('hidden');
+        document.getElementById('icon-' + name)?.classList.remove('rotate-180');
+      });
+    }
+  }
+
+  function togglePanel(name) {
+    const panel = document.getElementById('panel-' + name);
+    const icon = document.getElementById('icon-' + name);
+    if (!panel) return;
+    panel.classList.toggle('hidden');
+    if (icon) icon.classList.toggle('rotate-180');
+  }
+
+  // Hide desktop dropdowns on mobile on initial load (defensive)
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.innerWidth < 768) {
+      ['budgetDropdown','durationDropdown','ratingDropdown'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+    }
+  });
+
+  // restore desktop dropdowns on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768) {
+      ['budgetDropdown','durationDropdown','ratingDropdown'].forEach(id=>{
+        const el = document.getElementById(id);
+        if (el) el.style.display = '';
+      });
+    }
+  });
+
+/* >>> pagination js added by assistant >>> */
+/* ---------- Pagination behaviour (append to script.js) ---------- */
+(function () {
+  // Map page numbers to filenames in your project
+  const pageFiles = {
+    1: 'index1.html',
+    2: 'index2.html',
+    3: 'index3.html',
+    4: 'index4.html',
+    5: 'index5.html'
+  };
+
+  const currentPath = window.location.pathname.split('/').pop() || 'index1.html';
+  // Determine current page number from filename (e.g., index3.html -> 3)
+  let currentPage = 1;
+  Object.keys(pageFiles).forEach(num => {
+    if (pageFiles[num] === currentPath) currentPage = Number(num);
+  });
+
+  // Set active class to the current page number button
+  document.addEventListener('DOMContentLoaded', function () {
+    const pageButtons = document.querySelectorAll('.page-num');
+    pageButtons.forEach(btn => {
+      const p = Number(btn.dataset.page);
+      if (p === currentPage) btn.classList.add('active');
+      btn.addEventListener('click', function () {
+        const target = Number(this.dataset.page);
+        if (pageFiles[target]) {
+          // navigate to corresponding page file
+          window.location.href = pageFiles[target];
+        }
+      });
+    });
+
+    // arrow buttons
+    const arrows = document.querySelectorAll('.page-arrow');
+    arrows.forEach(arr => {
+      arr.addEventListener('click', function () {
+        const dir = this.dataset.dir;
+        let target = currentPage;
+        if (dir === 'next') target = Math.min(currentPage + 1, Object.keys(pageFiles).length);
+        if (dir === 'prev') target = Math.max(currentPage - 1, 1);
+        if (pageFiles[target]) window.location.href = pageFiles[target];
+      });
+    });
+
+    // keyboard support: left/right arrows
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        const target = Math.max(currentPage - 1, 1);
+        if (pageFiles[target]) window.location.href = pageFiles[target];
+      } else if (e.key === 'ArrowRight') {
+        const target = Math.min(currentPage + 1, Object.keys(pageFiles).length);
+        if (pageFiles[target]) window.location.href = pageFiles[target];
+      }
+    });
+  });
+})();
+
+
+</script>
+</body>
+</html> 

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TravelKeet — Bookings (Request ID links)</title>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sidebar-start: #eef8ef;
+    --sidebar-end:   #ecf7ee;
+    --sidebar-accent: #2fc08a;
+    --sidebar-text: #0f3f31;
+    --muted: #6b7280;
+    --white: #ffffff;
+    --card-shadow: rgba(15,23,42,0.06);
+    --search-border: rgba(47,192,122,0.18);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#07101a;background:var(--white)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  .app { display:flex; min-height:100vh; align-items:stretch; }
+
+  /* Sidebar */
+  .sidebar{
+    width:240px;
+    background: white;
+    padding:28px 22px;
+    box-shadow: 0 8px 30px var(--card-shadow);
+    border-right: 1px solid rgba(0,0,0,0.02);
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#22c27f,#00b074);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;box-shadow:0 8px 18px rgba(0,176,116,0.12);margin-left: 65px;}
+  .brand .title{font-weight:800;font-size:18px;color:#0b3f30}
+  .brand .sub{font-size:12px;color:var(--muted)}
+
+  .nav{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .nav a{padding:12px 14px;border-radius:10px;color:var(--sidebar-text);font-weight:700;display:block;transition: transform .12s ease, background .12s ease;}
+  .nav a:hover{ transform: translateX(6px); }
+  /* full green filled active nav item */
+.nav a.active {
+  background: linear-gradient(180deg, #16c77f, #00b074); /* solid/bright green gradient */
+  color: #ffffff;                                       /* white text */
+  padding-left: 14px;                                   /* keep text spacing */
+  padding-right: 14px;
+  border-left: none;                                    /* remove the left stripe */
+  box-shadow: 0 8px 20px rgba(0,176,116,0.12);          /* soft green shadow */
+}
+
+
+  /* Main area */
+  .main { flex:1; padding:28px 36px; }
+
+  .header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .header-left { max-width: 980px; width:100%; }
+  .title-row{display:flex;align-items:center;gap:12px}
+  .title-row h1{margin:0;font-size:22px;font-weight:800}
+  .meta-lines{margin-top:8px; display:flex;flex-direction:column; gap:6px; color:var(--muted); font-size:14px}
+  .meta-row{display:flex;gap:6px;align-items:center}
+  .meta-row .label{font-weight:800;color:#0b0b0b}
+  .meta-row .value{font-weight:400;color:var(--muted)}
+
+  .header-right{display:flex;align-items:center;gap:14px}
+  .btn-icon{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:0;box-shadow: 0 8px 20px rgba(8,29,20,0.02);cursor:pointer;padding:0}
+  /* Bell: green outline, no filled circle */
+  .btn-icon.btn-bell{
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: var(--sidebar-accent);
+    width: 36px;
+    height: 36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .btn-icon.btn-bell svg { stroke: var(--sidebar-accent); width:22px; height:22px; stroke-width:1.8; display:block; }
+
+  /* Avatar: filled green circle with white user icon */
+  .btn-icon.btn-avatar {
+    background: linear-gradient(180deg,#22c27f,#00b074);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 30px rgba(0,140,90,0.12);
+    border: none;
+  }
+  .btn-icon.btn-avatar i { color:#fff; font-size:18px; line-height:1; }
+
+  .toolbar{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+  .search-wrap{display:flex;gap:14px;align-items:center}
+  .search{ flex:1; display:flex; align-items:center; gap:10px; padding:12px 18px; border-radius:28px; border:2px solid var(--search-border); box-shadow: 0 6px 20px rgba(6,75,54,0.03); position:relative; }
+  .search input{ border:0;outline:none;font-size:14px;width:100%; padding-left:42px; }
+  .search svg{opacity:0.6}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .chip{padding:8px 12px;border-radius:10px;background:#f6f6f6;border:1px solid rgba(0,0,0,0.04);font-weight:700;color:#5a6b67}
+
+  .table-wrap{margin-top:18px;background:transparent;border-radius:10px;padding:10px 0}
+  table.bookings{ width:100%; border-collapse:collapse; font-size:13px; color:#12303a; }
+  table.bookings thead th{ text-align:left; padding:12px 14px; color:#2b3e3b; font-size:12px; font-weight:800; background:transparent; border-bottom:1px solid rgba(0,0,0,0.05) }
+  table.bookings tbody tr{ cursor:pointer; border-bottom:1px solid rgba(10,10,10,0.02) }
+  table.bookings tbody tr td{ padding:12px 14px; vertical-align:middle }
+  table.bookings tbody tr:hover{ background:rgba(47,192,122,0.03) }
+
+  /* icon inside input box (FA icon) */
+  .search-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #0b6b4a;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  .clear-btn { background: transparent; border: 0; cursor: pointer; margin-left: 6px; font-weight: 700; color: var(--muted); }
+
+  /* Style for Request ID link so it's obviously a link */
+  .link-request { color: #0b6bff; text-decoration: underline; font-weight: 700; }
+
+  .status-pill{ display:inline-block; padding:6px 10px; border-radius:8px; background:#f0ece5; border:1px solid rgba(230,120,100,0.06); color:#c3a007; font-weight:700; font-size:12px; }
+
+  .details{ margin-top:18px; padding:18px; border-radius:12px; background:linear-gradient(180deg,#ffffff,#fbfbfb); box-shadow: 0 20px 48px rgba(15,23,42,0.04); display:flex; gap:18px; align-items:flex-start; }
+  .details .left { min-width:200px; }
+  .details h3 { margin:0 0 8px 0; font-size:16px }
+  .k { color:var(--muted); font-weight:700; margin-right:8px }
+  .v { color:#0c2b27; font-weight:600 }
+
+  @media (max-width:980px){ .sidebar{width:220px} .main{padding:20px} }
+  @media (max-width:720px){
+    .app{flex-direction:column}
+    .sidebar{width:100%;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:0}
+    .brand .title{display:none}
+    .main{padding:16px}
+    .search{padding:10px}
+    .details{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+     <aside class="sidebar" aria-label="Main sidebar">
+      <div class="brand">
+        <div class="logo"><img src="images/travelkeet.jpg" alt=""></div>
+      </div>
+
+      <nav class="nav" aria-label="Main nav">
+        <a href="#">Dashboard</a>
+        <a href="#">Service Management</a>
+        <a href="#" class="active">Booking</a>
+        <a href="#">Feature Package</a>
+        <a href="#">Revenue</a>
+        <a href="#">Support Center</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="header">
+        <div class="header-left">
+          <div class="title-row">
+            <h1>MONKEY : TV005</h1>
+          </div>
+
+          <div class="meta-lines">
+            <div class="meta-row"><span class="label">Profile Created :</span><span class="value">Jan. 10, 2025, 6:48 p.m</span></div>
+            <div class="meta-row"><span class="label">Location :</span><span class="value">IITM</span></div>
+          </div>
+        </div>
+
+        <div class="header-right" role="toolbar" aria-label="Top actions">
+          <!-- Bell as outlined green icon -->
+          <button class="btn-icon btn-bell" title="Notifications" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M15 17H9a3 3 0 006 0z" fill="none"/>
+              <path d="M18 13V10c0-3.07-1.63-5.64-4.5-6.32V3a1.5 1.5 0 00-3 0v.68C7.63 4.36 6 6.92 6 10v3l-1.29 1.29A1 1 0 006 16h12a1 1 0 001.29-1.71L18 13z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Avatar as green filled circle with FA user icon -->
+          <button class="btn-icon btn-avatar" title="Profile" aria-label="Profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- toolbar: search and chips -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <div class="search" role="search" aria-label="Search bookings">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input id="searchInput" type="search" placeholder="Search here...">
+            <button id="clearBtn" class="clear-btn">Clear</button>
+          </div>
+        </div>
+
+        <!-- toolbar chips (put this where your chips are) -->
+<div class="chips">
+  <a class="chip" href="operatorsbooking1.html">Need Approval</a>
+  <a class="chip" href="operatorsbooking2.html" style="background:#00b074;color:white">Payment Process</a>
+  <a class="chip" href="operatorsbooking3.html">Confirm</a>
+  <a class="chip" href="operatorsbooking4.html">On Going</a>
+  <a class="chip" href="operatorsbooking5.html">Completed</a>
+  <a class="chip" href="operatorsbooking6.html">Cancelled</a>
+</div>
+
+      </div>
+
+      <!-- table -->
+      <div class="table-wrap" role="region" aria-label="Bookings table">
+        <table class="bookings" id="bookingsTable">
+          <thead>
+            <tr>
+              <th>REQUEST ID</th>
+              <th>BOOKING ID</th>
+              <th>TRIP START DAY</th>
+              <th>TRIP END DAY</th>
+              <th>SERVICE</th>
+              <th>DESTINATION</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsBody">
+            <!-- rows will be rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      
+
+    </main>
+  </div>
+
+<script>
+/* Sample booking data */
+const bookings = [
+  { requestId: 'PCK000011', bookingId: 'TRAVELKEET35', start: '5/03/2025', end: '7/03/2025', service: 'Package Services', destination: 'BANGALORE', status: 'Payment Processing',
+    extra: { guest: 'Ramesh', rooms: 2, price: '₹12,500', phone: '+91 9876543210' } },
+  { requestId: 'CVGH30098', bookingId: 'TRAVELKEET36', start: '5/03/2025', end: '7/03/2025', service: 'Campervan Services', destination: 'BANGALORE', status: 'Payment Processing',
+    extra: { guest: 'Sita', vehicles: 1, price: '₹8,000', phone: '+91 9988776655' } },
+  { requestId: 'CFC00006', bookingId: 'TRAVELKEET37', start: '5/03/2025', end: '7/03/2025', service: 'CFC Services', destination: 'BANGALORE', status: 'Payment Processing',
+    extra: { guest: 'Kumar', attendants: 3, price: '₹9,200', phone: '+91 9001122334' } },
+  { requestId: 'H000006', bookingId: 'TRAVELKEET38', start: '5/03/2025', end: '7/03/2025', service: 'Hotel Services', destination: 'BANGALORE', status: 'Payment Processing',
+    extra: { guest: 'Anita', nights: 2, price: '₹10,400', phone: '+91 9870012345' } },
+  { requestId: 'RE00006', bookingId: 'TRAVELKEET39', start: '5/03/2025', end: '7/03/2025', service: 'Resort Services', destination: 'BANGALORE', status: 'Payment Processing',
+    extra: { guest: 'Vikram', package: 'Family', price: '₹20,000', phone: '+91 9123456780' } }
+];
+
+const tbody = document.getElementById('bookingsBody');
+const details = document.getElementById('details');
+const searchInput = document.getElementById('searchInput');
+const clearBtn = document.getElementById('clearBtn');
+
+/* ---------- Updated renderTable: Request ID as link only ---------- */
+function renderTable(rows){
+  tbody.innerHTML = '';
+  if(rows.length === 0){
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 7;
+    td.style.padding = '20px';
+    td.style.color = 'var(--muted)';
+    td.textContent = 'No bookings found.';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    showNoDetails();
+    return;
+  }
+
+  rows.forEach((r, idx) => {
+    const tr = document.createElement('tr');
+    // store request id for highlight lookup
+    tr.dataset.requestId = r.requestId;
+
+    tr.innerHTML = `
+      <td><a href="#" class="link-request">${escapeHtml(r.requestId)}</a></td>
+      <td>${escapeHtml(r.bookingId)}</td>
+      <td>${escapeHtml(r.start)}</td>
+      <td>${escapeHtml(r.end)}</td>
+      <td>${escapeHtml(r.service)}</td>
+      <td>${escapeHtml(r.destination)}</td>
+      <td><span class="status-pill">${escapeHtml(r.status)}</span></td>
+    `;
+
+    // clicking a row shows details for that row
+    tr.addEventListener('click', (e) => {
+      // if user clicked the link, the link handler will also run; still show details
+      e.preventDefault();
+      showDetails(r);
+      // highlight
+      document.querySelectorAll('#bookingsBody tr').forEach(row => row.style.background = '');
+      tr.style.background = 'rgba(47,192,122,0.04)';
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+/* ---------- Click handler for Request ID links only ---------- */
+document.addEventListener('click', function(e){
+  if(e.target.matches('.link-request')){
+    e.preventDefault();
+    const requestId = e.target.textContent.trim();
+    const found = bookings.find(b => b.requestId === requestId);
+    if(found){
+      showDetails(found);
+      // highlight matching row if visible
+      document.querySelectorAll('#bookingsBody tr').forEach(row => {
+        row.style.background = (row.dataset.requestId === requestId) ? 'rgba(47,192,122,0.04)' : '';
+      });
+    }
+  }
+});
+
+/* ---------- Details rendering & helpers ---------- */
+function showDetails(r){
+  details.querySelector('.left').innerHTML = `
+    <h3>Booking Details</h3>
+    <div style="margin-top:8px">
+      <div><span class="k">Request ID:</span> <span class="v">${escapeHtml(r.requestId)}</span></div>
+      <div><span class="k">Booking ID:</span> <span class="v">${escapeHtml(r.bookingId)}</span></div>
+      <div><span class="k">Trip Start:</span> <span class="v">${escapeHtml(r.start)}</span></div>
+      <div><span class="k">Trip End:</span> <span class="v">${escapeHtml(r.end)}</span></div>
+      <div><span class="k">Service:</span> <span class="v">${escapeHtml(r.service)}</span></div>
+      <div><span class="k">Destination:</span> <span class="v">${escapeHtml(r.destination)}</span></div>
+      <div style="margin-top:8px"><span class="k">Status:</span><span class="v">${escapeHtml(r.status)}</span></div>
+    </div>
+  `;
+  const extra = r.extra || {};
+  let extrasHtml = '<h3 style="margin-top:0">Additional Info</h3><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">';
+  for(const key in extra){
+    extrasHtml += `<div><span class="k">${escapeHtml(capitalize(key))}:</span> <span class="v">${escapeHtml(extra[key])}</span></div>`;
+  }
+  extrasHtml += '</div>';
+  details.querySelector('.right').innerHTML = extrasHtml;
+}
+
+function showNoDetails(){
+  details.querySelector('.left').innerHTML = `<h3>No booking selected</h3><div class="meta-lines" style="margin-top:8px;color:var(--muted)">Type a Booking ID or click a Request ID link to show details here.</div>`;
+  details.querySelector('.right').innerHTML = '';
+}
+
+function escapeHtml(str){
+  if (str == null) return '';
+  return String(str).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+}
+function capitalize(s){ return String(s).charAt(0).toUpperCase() + String(s).slice(1); }
+
+/* ---------- Search ---------- */
+function performSearch(){
+  const q = searchInput.value.trim().toLowerCase();
+  if(!q){
+    renderTable(bookings);
+    showNoDetails();
+    return;
+  }
+  const filtered = bookings.filter(b => (b.bookingId && b.bookingId.toLowerCase().includes(q)) || (b.requestId && b.requestId.toLowerCase().includes(q)));
+  renderTable(filtered);
+  if(filtered.length > 0){ showDetails(filtered[0]); }
+  else { showNoDetails(); }
+}
+
+searchInput.addEventListener('input', performSearch);
+clearBtn.addEventListener('click', (e)=>{
+  searchInput.value = '';
+  searchInput.focus();
+  renderTable(bookings);
+  showNoDetails();
+});
+
+/* ---------- Init ---------- */
+renderTable(bookings);
+showNoDetails();
+</script>
+</body>
+</html>

@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Keet - Booking Confirmation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mobile.css" media="only screen and (max-width: 600px)">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fa;
+            color: #3d4653;
+            margin-top: 100px;
+        }
+
+        /* Navbar */
+.mobile-hamburger,
+.mobile-nav {
+    display: none;
+}
+
+/* HEADER AREA */
+
+.main-header {
+ background: #fff;
+ width: 100%;
+ position: fixed;
+ top: 0; 
+ left: 0; 
+ z-index: 1000;
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  height: 58px;
+}
+
+/* Nav is right aligned & horizontal */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 42px; /* Space between nav links */
+  margin-left: auto; /* Pushes nav to the right */
+  margin-right: 30px; /* Space between nav and user icon */
+}
+
+.header-nav a {
+  font-size: 1.08rem;
+  color: #323334;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 0;
+  letter-spacing: 0.1px;
+  transition: color 0.2s;
+}
+
+.header-nav a:hover,
+.header-nav a:focus {
+  color: #30C383;
+}
+
+.header-nav .dropdown-arrow {
+  font-size: 0.88em;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+/* User icon at far right */
+.header-user {
+  display: flex;
+  align-items: center;
+}
+
+.user-circle {
+  width: 38px;
+  height: 38px;
+  background: #30C383;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.18em;
+  box-shadow: 0 2px 10px rgba(48,195,131,0.09);
+}
+
+
+
+
+/* PROGRESS BAR AND STEPS */
+.booking-progress {
+  text-align: center;
+  margin-top: 35px;
+  margin-bottom: 40px;
+}
+.booking-progress h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 0.2em;
+}
+.booking-progress p {
+  color: #444;
+  font-size: 1.1em;
+  margin-bottom: 36px;
+}
+.progressbar-wrapper {
+  position: relative;
+  width: 60vw;
+  max-width: 1220px;
+  margin: 55px auto 22px auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.progressbar-line-bg{
+   position: absolute;
+  left: 60px;
+  right: 120px;
+  top: 40%;
+  height: 4px;
+  border-radius: 4px;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.progressbar-line-fill {
+  position: absolute;
+  left: 60px;
+  top: 40%;
+  height: 4px;
+  border-radius: 4px;
+  transform: translateY(-50%);
+  z-index: 1;
+  /* set width dynamically */
+  background: linear-gradient(90deg, #39dfa8 0%, #28c176 100%);
+  
+}
+
+
+.progressbar-line-bg {
+  background: #e8f3ee;
+}
+
+.progressbar-line-fill {
+  background: linear-gradient(90deg, #39dfa8 0%, #28c176 100%);
+  z-index: 2;
+  /* set width dynamically (see below) */
+}
+
+.progressbar-steps {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+  padding: 0 32px; /* 32px = 64px/2 if circle is 64px */
+}
+
+.progressbar-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+}
+
+.circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #e8f3ee;
+  color: #bababa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 1px 6px rgba(10, 20, 30, 0.07);
+}
+
+
+.progressbar-step.completed .circle {
+  background: #fff;
+  border-color: #39dfa8;
+  color: #fff;
+}
+.progressbar-step.completed .circle i {
+  color: #39dfa8;
+  font-size: 1.em;
+}
+.progressbar-step.active .circle {
+  border-color: #39dfa8;
+  color: #39dfa8;
+}
+.progressbar-step.skipped .circle{
+    border-color: #39dfa8;
+    color: #39dfa8;
+    font-size: 0.8em;
+}
+.progressbar-step .label {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #bababa;
+  text-align: center;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.progressbar-step.completed .label,
+.progressbar-step.active .label, .progressbar-step.skipped .label {
+  color: #36ce96;
+}
+
+/* Responsive: make it stack for small screens */
+@media (max-width: 650px) {
+  .progressbar-wrapper {
+    max-width: 98vw; width: 99vw;
+  }
+ 
+}
+
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            margin-bottom: 12px;
+        }
+        .card-left{
+            margin-left: 150px;
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
+        }
+        
+
+        /* Cards */
+        .card-right {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-right: 150px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3d4653;
+            margin-bottom: 6px;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, #55d983 0%, #55bfab 100%);
+            margin: 16px 0;
+            opacity: 0.2;
+        }
+
+        /* Booking Item */
+        .booking-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            margin-bottom: 6px;
+            transition: all 0.3s;
+        }
+
+        .booking-item:hover {
+            box-shadow: 0 4px 12px rgba(85, 217, 131, 0.15);
+            border-color: #55d983;
+        }
+
+        .booking-image {
+            width: 100px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        
+
+        .booking-details {
+            flex: 1;
+        }
+
+        .booking-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #3d4653;
+            margin-bottom: 4px;
+        }
+
+        .booking-location {
+            font-size: 14px;
+            color: #757575;
+            margin-bottom: 12px;
+        }
+
+        .booking-dates {
+            display: flex;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .date-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-label {
+            color: #979797;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .date-value {
+            color: #3d4653;
+            font-weight: 500;
+        }
+
+        .duration-badge {
+            display: inline-block;
+            padding: 12px 12px;
+            background: #f5f5f5;
+            border-radius: 16px;
+            font-size: 11px;
+            color: #3d4653;
+            margin-left: 8px;
+        }
+
+        /* Personal Details */
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 6px;
+        }
+
+        .detail-item {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .detail-label {
+            color: #757575;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            color: #3d4653;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        /* Price Summary */
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+        .price-label {
+            color: #3d4653;
+            margin-bottom: 6px;
+        }
+
+        .price-value {
+            color: #3d4653;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .price-row.savings {
+            color: #0ab90f;
+            margin-bottom: 2px;
+        }
+
+        .price-row.total {
+            font-size: 18px;
+            font-weight: 700;
+            padding-top: 16px;
+            border-top: 2px solid #e8e8e8;
+            margin-bottom: 2px;
+        }
+        /* For the savings rows (green color) */
+        .price-row.savings .price-label,
+        .price-row.savings .price-value {
+             color: #16b322;
+             font-weight: 500;
+       }
+
+        /* For the total amount (black and bold) */
+        .price-row.total .price-label,
+        .price-row.total .price-value {
+              color: #222;
+              font-weight: 600;
+        }
+
+        
+
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 4px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #55d983;
+            box-shadow: 0 0 0 3px rgba(85, 217, 131, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: #999;
+        }
+
+        .input-with-button {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .apply-btn {
+            padding: 14px 24px;
+            background: linear-gradient(90deg, #55d983 0%, #55bfab 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(85, 217, 131, 0.3);
+        }
+
+        .apply-btn:active {
+            transform: translateY(0);
+        }
+        
+
+        /* Bottom Bar */
+        .bottom-bar {
+            position: sticky;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #55d983 0%, #55bfab 100%);
+            padding: 20px 120px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .bottom-bar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .total-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .total-amount {
+            font-size: 28px;
+            margin-left: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .or-text {
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            background: white;
+            color: #55d983;
+            border: none;
+            border-radius: 32px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Star Rating */
+        .star {
+            color: #131312;
+            font-size: 18px;
+        }
+
+        
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 8px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+/* --------------------------------------------------
+   MOBILE VIEW (max-width: 600px)
+-------------------------------------------------- */
+@media only screen and (max-width: 600px) {
+    /* Prevent content hiding behind footer */
+body {
+        margin-top: 80px !important;
+        
+    }
+
+
+    /* Hide desktop navbar elements */
+    .header-nav,
+    .header-user {
+        display: none !important;
+    }
+
+    /* Prevent body scroll when menu is open */
+    body.menu-open {
+        overflow: hidden !important;
+        height: 100vh !important;
+    }
+
+    /* --------------------------------------------------
+       MOBILE HEADER (logo + hamburger in one line)
+    -------------------------------------------------- */
+    .main-header {
+        background: #ffffff;
+        width: 100%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 5000;
+        border-bottom: 1px solid #eee;
+    }
+
+    .header-inner {
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 12px 18px !important;
+    }
+
+    .header-logo {
+        height: 42px !important;
+    }
+
+    /* Hamburger icon */
+    .mobile-hamburger {
+        display: flex !important;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 7000;
+    }
+
+    .mobile-hamburger span {
+        width: 28px;
+        height: 3px;
+        background: #30C383;
+        border-radius: 3px;
+    }
+
+    /* --------------------------------------------------
+       FULL SCREEN MOBILE MENU (NO SLIDE)
+    -------------------------------------------------- */
+    .mobile-nav {
+        display: none !important;  
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 9000;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .mobile-nav.show {
+        display: block !important;
+    }
+
+    /* Header inside mobile menu */
+    .mobile-nav-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .mobile-logo-large {
+        width: 140px;
+    }
+
+    .mobile-close {
+        font-size: 30px;
+        color: #30C383;
+        cursor: pointer;
+        font-weight: bold;
+        line-height: 1;
+    }
+
+    /* Menu text — bold exactly like your screenshot */
+    .mobile-nav a {
+        display: block;
+        font-size: 18px;
+        font-weight: 600;     /* BOLD */
+        padding: 18px 0;
+        border-bottom: 1px solid #f2f2f2;
+        color: #222;
+        text-decoration: none;
+    }
+
+    /* Rounded avatar */
+    .mobile-avatar {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .mobile-avatar .user-circle {
+        width: 60px;
+        height: 60px;
+        background: #30C383;
+        font-size: 26px;
+        color: white;
+    }
+
+    /* --------------------------------------------------
+       HIDE FOOTER / BOTTOM BAR INSIDE MENU
+    -------------------------------------------------- */
+    body.menu-open .bottom-bar {
+        display: none !important;
+    }
+
+       /* --------------------------
+       PROGRESS BAR
+    -------------------------- */
+    /* ----------------------------------------------------
+   FINAL PERFECT MOBILE PROGRESS BAR FIX
+---------------------------------------------------- */
+
+/* ============================
+   PERFECT MOBILE PROGRESS BAR
+============================ */
+.progressbar-steps {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: flex-start !important;
+        gap: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+    }
+    .progressbar-step {
+        display: flex !important;
+        flex-direction: column !important; /* circle above label */
+        align-items: center !important;
+        min-width: 68px !important;
+        flex: 1 1 0 !important;
+        max-width: 80px !important;
+        padding: 0 2px !important;
+    }
+    .progressbar-step.completed .circle {
+        width: 56px !important;
+        height: 56px !important;
+        font-size: 1.45em !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-bottom: 4px !important; 
+    }
+    .progressbar-step.active .circle {
+        width: 56px !important;
+        height: 56px !important;
+        font-size: 1.45em !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-bottom: 4px !important; 
+    }
+    .progressbar-step .label {
+        font-size: 0.60rem !important;
+        max-width: 78px !important;  
+        white-space: normal !important;
+        
+        text-align: center !important;
+        line-height: 1.18 !important;
+        display: block !important;
+    }
+    .progressbar-line-bg,
+    .progressbar-line-fill {
+        left: 30px !important;
+        right: 30px !important;
+        height: 3px !important;
+    }
+    .progressbar-step.skipped .circle{
+    border-color: #39dfa8;
+    color: #39dfa8;
+    font-size: 0.7em;
+    width: 56px !important;
+        height: 56px !important;
+        
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-bottom: 4px !important; 
+}
+
+
+
+    /* --------------------------
+       MAIN CONTENT GRID
+    -------------------------- */
+    .content-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+    .card-left,
+    .card-right {
+        margin: 0 !important;
+        padding: 20px !important;
+    }
+
+    /* --------------------------
+       BOOKING ITEM
+    -------------------------- */
+    .booking-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .booking-image {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+    }
+
+    .booking-dates {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+    .duration-badge {
+        margin: 8px 0;
+    }
+
+    /* --------------------------
+       DETAILS GRID
+    -------------------------- */
+    .detail-row {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* --------------------------
+       BOTTOM ACTION BAR
+    -------------------------- */
+    .bottom-bar {
+        padding: 14px 18px !important;
+        position: fixed;
+        
+    }
+
+    .bottom-bar-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .total-text {
+        font-size: 18px;
+    }
+
+    .total-amount {
+        font-size: 22px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 20px;
+    }
+
+    .or-text {
+        font-size: 14px;
+        margin: 4px 0;
+    }
+}
+/* ----------------------------------
+   BOTTOM BAR (TOTAL LEFT, BUTTONS RIGHT)
+---------------------------------- */
+
+/* Mobile Footer Styling */
+@media (max-width: 600px) {
+    .main-content, .container, body {
+        padding-bottom: 115px !important;   /* For example, 100px is fine if your footer is 85px high */
+    }
+}
+
+
+@media (max-width: 600px) {
+    .bottom-bar {
+        background: linear-gradient(90deg, #4fd6a3 0%, #30C383 100%);
+        padding: 24px 16px 18px 16px !important;
+        border-radius: 0 0 16px 16px;
+        box-shadow: 0 -2px 16px rgba(0,0,0,0.06);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+    }
+    .bottom-bar-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+    }
+    .total-text {
+        font-size: 18px !important;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: 1px;
+        margin-bottom: 2px;
+    }
+    .total-text .total-amount {
+        font-size: 22px !important;
+        font-weight: 800;
+        color: #fff;
+        margin-left: 8px;
+    }
+    .action-buttons {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+    .btn {
+        padding: 12px 28px !important;
+        font-size: 16px !important;
+        background: #fff;
+        color: #4fd6a3;
+        border: none;
+        border-radius: 100px;
+        font-weight: bold;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        cursor: pointer;
+        transition: background 0.18s;
+    }
+    .btn:active,
+    .btn:hover {
+        background: #e6faf3;
+    }
+    .or-text {
+        font-size: 15px;
+        color: #fff;
+        font-weight: bold;
+    }
+}
+        
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+     <!-- Add top space using a div -->
+<!-- HEADER SECTION -->
+<header class="main-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <img src="images/logo.jpg" alt="Travel Keet Logo" class="header-logo" />
+    </div>
+    <nav class="header-nav">
+      <a href="#">Home</a>
+      <a href="#">About Us</a>
+      <a href="#">Services <span class="dropdown-arrow">&#9660;</span></a>
+      <a href="#">My Bookings</a>
+      <a href="#">Contact Us</a>
+    </nav>
+    <div class="header-user">
+      <div class="user-circle"><i class="fa fa-user"></i></div>
+    </div>
+    <!-- ADD THE MOBILE ELEMENTS HERE -->
+    <div class="mobile-hamburger" onclick="toggleMobileMenu()" aria-label="Open Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+      
+    </div>
+    <nav class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-header">
+    <img src="images/logo.jpg" alt="Travel Keet Logo" class="mobile-logo-large" />
+    <span class="mobile-close" onclick="toggleMobileMenu()">&#x2716;</span>
+    
+
+  </div>
+  <a href="#">Home</a>
+  <a href="#">About Us</a>
+  <a href="#">My Bookings <span style="font-size:0.9em;">&#9660;</span></a>
+  <a href="#">Packages</a>
+  <a href="#">Contact Us</a>
+ <div class="mobile-avatar">
+    <div class="user-circle"><i class="fa fa-user"></i></div>
+  </div>
+</nav>
+
+
+  </div>
+</header>
+
+
+
+
+  
+  <!-- PROGRESS BAR SECTION -->
+  <section class="booking-progress">
+    <h1>BOOKING</h1>
+    <p>Follow the steps to complete your booking</p>
+    <div class="progressbar-wrapper">
+  <div class="progressbar-line-bg"></div>
+  <div class="progressbar-line-fill" style="width: 81%;"></div> <!-- Adjust width (%) as per active step (step 2: 35-40% for 4 steps) -->
+  <div class="progressbar-steps">
+    <div class="progressbar-step completed">
+      <div class="circle"><i class="fa fa-check"></i></div>
+      <div class="label">Booking Caravan</div>
+    </div>
+    <div class="progressbar-step skipped">
+      <div class="circle">Skipped</div>
+      <div class="label">Booking CFC</div>
+    </div>
+    <div class="progressbar-step completed">
+      <div class="circle"><i class="fa fa-check"></i></div>
+      <div class="label">Personal Details</div>
+    </div>
+    <div class="progressbar-step active">
+      <div class="circle">4</div>
+      <div class="label">Booking Confirmation</div>
+    </div>
+  </div>
+</div>
+  </section>
+<section>
+    
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Review Summary -->
+                <div class="card-left">
+                    <h2 class="card-title">Review Summary</h2>
+                    <div class="divider"></div>
+                    
+                    <!-- Hotel Booking -->
+                    <div class="booking-item">
+                        <img src="images/Hotel.jpg" alt="Hotel" class="resort-img" style="border-radius: 5px"; width="100" height="80">
+                        <div class="booking-details">
+                            <div class="booking-name">Adventure & Nature <span class="star">⭐</span></div>
+                            <div class="booking-location">Location: Kashmir</div>
+                            <div class="divider"></div>
+                            <div class="booking-dates">
+                                <div class="date-info">
+                                    <span class="date-label">Start Date & Time</span>
+                                    <span class="date-value">16 Oct 2025, Thu 08:30</span>
+                                </div>
+                                <span class="duration-badge">7 Days/6 Nights</span>
+                                <div class="date-info">
+                                    <span class="date-label">End Date & Time</span>
+                                    <span class="date-value">23 Oct 2025, Thu 22:30</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 8px; font-size: 13px; color: #757575;">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+
+                    <!-- resort Booking -->
+                    
+                </div>
+                
+
+                <!-- Personal Details -->
+                <div class="card-left" style="margin-top: 20px;">
+                    <h2 class="card-title">Personal Details</h2>
+                    <div class="divider"></div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <span class="detail-label">Name:</span>
+                            <span class="detail-value">Sekar M</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Age:</span>
+                            <span class="detail-value">23</span>
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-item">
+                            <span class="detail-label">No. of Pax:</span>
+                            <span class="detail-value">05</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Aadhar No:</span>
+                            <span class="detail-value">1234 5678 9012</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- GST Number -->
+                <div class="card-left" style="margin-top: 20px;">
+                    <h2 class="card-title">GST Number</h2>
+                    <div class="divider"></div>
+                    <input type="text" class="input-field" id="gstNumber" placeholder="I have a GST number (Optional)">
+                </div>
+            </div>
+            
+
+            <!-- Right Column -->
+            <div>
+                <!-- Price Summary -->
+                <div class="card-right">
+                    <h2 class="card-title">Price Summary</h2>
+                    <div class="divider"></div>
+                    <div class="price-row">
+                        <span class="price-label">Package Price</span>
+                        <span class="price-value">Rs. 14,999.00</span>
+                    </div>
+                    
+                    <div class="price-row">
+                        <span class="price-label">Package Service GST (18%)</span>
+                        <span class="price-value">Rs. 2,699.82</span>
+                    </div>
+                    
+                    
+                <div class="divider"></div>
+                    
+                    <div class="price-row savings">
+                        <span class="price-label">Coupon Code Applied</span>
+                        <span class="price-value">-Rs. 599.00</span>
+                    </div>
+                    <div class="price-row savings">
+                        <span class="price-label">Deal Discount</span>
+                        <span class="price-value">-Rs. 0.00</span>
+                    </div>
+                    
+                   <div class="divider"></div>
+                    
+                    <div class="price-row savings">
+                        <span class="price-label">Total Savings</span>
+                        <span class="price-value">-Rs. 599.00</span>
+                    </div>
+                    
+                    
+                    
+                    <div class="price-row total">
+                        <span class="price-label">Total Amount</span>
+                        <span class="price-value" id="totalAmount">Rs. 17,099.82</span>
+                    </div>
+                </div>
+
+                <!-- Coupon & Discount Codes -->
+                <div class="card-right" style="margin-top: 4px;">
+                    <h2 class="card-title">Coupon Code</h2>
+                    <div class="divider"></div>
+                    <div class="input-group">
+                        <div class="input-with-button">
+                            <input type="text" class="input-field" id="couponCode" placeholder="Enter Coupon Code">
+                            <button class="apply-btn" onclick="applyCoupon()">Apply</button>
+                        </div>
+                        <div class="success-message" id="couponSuccess">Coupon applied successfully!</div>
+                    </div>
+                    <div class="input-group">
+                        <div class="input-with-button">
+                            <input type="text" class="input-field" id="discountCode" placeholder="Enter Discount Code">
+                            <button class="apply-btn" onclick="applyDiscount()">Apply</button>
+                        </div>
+                        <div class="success-message" id="discountSuccess">Discount applied successfully!</div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="bottom-bar">
+        <div class="bottom-bar-content">
+            <div class="total-text">
+                TOTAL: <span class="total-amount" id="bottomTotal">17,899.82</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn" onclick="editBooking()">EDIT</button>
+                <span class="or-text">OR</span>
+                <button class="btn" onclick="confirmBooking()">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+    <script>
+        // Apply Coupon Code
+        function applyCoupon() {
+            const couponCode = document.getElementById('couponCode').value;
+            const successMsg = document.getElementById('couponSuccess');
+            
+            if (couponCode.trim() === '') {
+                alert('Please enter a coupon code');
+                return;
+            }
+            
+            // Simulate coupon validation
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+            
+            // Add animation to input
+            const input = document.getElementById('couponCode');
+            input.style.borderColor = '#0ab90f';
+            setTimeout(() => {
+                input.style.borderColor = '#d0d0d0';
+            }, 1000);
+        }
+
+        // Apply Discount Code
+        function applyDiscount() {
+            const discountCode = document.getElementById('discountCode').value;
+            const successMsg = document.getElementById('discountSuccess');
+            
+            if (discountCode.trim() === '') {
+                alert('Please enter a discount code');
+                return;
+            }
+            
+            // Simulate discount validation
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+            
+            // Add animation to input
+            const input = document.getElementById('discountCode');
+            input.style.borderColor = '#0ab90f';
+            setTimeout(() => {
+                input.style.borderColor = '#d0d0d0';
+            }, 1000);
+        }
+
+        // Edit Booking
+        function editBooking() {
+            if (confirm('Are you sure you want to edit your booking? You will be redirected to the previous step.')) {
+                // Simulate navigation
+                alert('Redirecting to edit page...');
+                // window.location.href = 'edit-booking.html';
+            }
+        }
+
+        // Confirm Booking
+        function confirmBooking() {
+            const gstNumber = document.getElementById('gstNumber').value;
+            
+            // Create confirmation message
+            let message = 'Please confirm your booking:\n\n';
+            message += 'Total Amount: Rs. 17,099.82\n';
+            if (gstNumber.trim() !== '') {
+                message += 'GST Number: ' + gstNumber + '\n';
+            }
+            message += '\nProceed with payment?';
+            
+            if (confirm(message)) {
+                // Show loading animation
+                const btn = event.target;
+                btn.textContent = 'Processing...';
+                btn.style.opacity = '0.7';
+                
+                // Simulate booking confirmation
+                setTimeout(() => {
+                    alert('Booking confirmed successfully! Redirecting to payment...');
+                    // window.location.href = 'payment.html';
+                }, 1500);
+            }
+        }
+
+        // Interactive hover effects for booking items
+        document.querySelectorAll('.booking-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Smooth scroll to top on page load
+        window.addEventListener('load', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Progress bar animation
+        window.addEventListener('load', () => {
+            const progressFill = document.querySelector('.progress-line-fill');
+            progressFill.style.width = '0%';
+            setTimeout(() => {
+                progressFill.style.width = '80%';
+            }, 300);
+        });
+
+        // Add input validation
+        document.getElementById('gstNumber').addEventListener('input', function(e) {
+            // Basic GST format validation
+            const value = e.target.value.toUpperCase();
+            if (value.length > 0) {
+                this.style.borderColor = '#55d983';
+            } else {
+                this.style.borderColor = '#d0d0d0';
+            }
+        });
+
+        // Real-time price calculation (example)
+        function updateTotalPrice() {
+            const basePrice = 14999;
+            const HotelService = 2699.82;
+            const gst1 = 2699.82;
+            const gst2 = 2699.82;
+            const couponDiscount = 599;
+            const dealDiscount = 0;
+            
+            const total = basePrice + HotelService + gst1 + gst2 - couponDiscount - dealDiscount;
+            
+            document.getElementById('totalAmount').textContent =
+        'Rs. 17,899,8'+toLocaleString('en-IN', { minimumFractionDigits: 2 });
+
+    document.getElementById('bottomTotal').textContent =
+        'Rs. ' + total.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+        }
+
+        // Initialize price on load
+        updateTotalPrice();
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + Enter to confirm
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                confirmBooking();
+            }
+            // Escape to edit
+            if (e.key === 'Escape') {
+                editBooking();
+            }
+        });
+        document.addEventListener("DOMContentLoaded", function () {
+
+    const menuBtn = document.querySelector(".mobile-hamburger");
+    const mobileNav = document.querySelector("#mobileNav");
+    const closeBtn = document.querySelector(".mobile-close");
+
+    // open
+    menuBtn.addEventListener("click", () => {
+        mobileNav.classList.add("show");
+    });
+
+    // close
+    closeBtn.addEventListener("click", () => {
+        mobileNav.classList.remove("show");
+    });
+
+});
+
+       
+
+
+    </script>
+</body>
+</html>

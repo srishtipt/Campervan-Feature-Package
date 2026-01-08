@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Keet - Packages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========================= NAVBAR ========================= -->
+    <nav class="navbar">
+        <div class="navbar-box motion">
+            <div class="nav-left">
+                <div class="logo">
+                    <img src="logo 1.png" alt="Travel Keet Logo">
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <ul class="nav-menu">
+                    <li><a class="nav-link">Home</a></li>
+                    <li><a class="nav-link">About Us</a></li>
+                    <li><a class="nav-link">Services ▼</a></li>
+                    <li><a class="nav-link">Packages</a></li>
+                    <li><a class="nav-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <div class="desktop-profile">
+                    <div class="user-circle motion">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 10C12.07 10 13.75 8.32 13.75 6.25C13.75 4.18 12.07 2.5 10 2.5C7.93 2.5 6.25 4.18 6.25 6.25C6.25 8.32 7.93 10 10 10Z" fill="white"/>
+                            <path d="M10 11.5C6.68 11.5 4 13.19 4 15.25V17.5H16V15.25C16 13.19 13.31 11.5 10 11.5Z" fill="white"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="hamburger" id="hamburgerBtn">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================= MOBILE MENU ========================= -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" id="closeMenu">×</button>
+
+        <a>Home</a>
+        <a>Become a Partner</a>
+        <a>Services ▼</a>
+        <a>My bookings</a>
+        <a>Contact Us</a>
+
+        <div class="profile-mobile">
+            <div class="user-circle motion">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 10C12.0711 10 13.75 8.32107 13.75 6.25C13.75 4.17893 12.0711 2.5 10 2.5C7.92893 2.5 6.25 4.17893 6.25 6.25C6.25 8.32107 7.92893 10 10 10Z" fill="white"/>
+                    <path d="M10 11.5C6.68629 11.5 4 13.1863 4 15.25V17.5H16V15.25C16 13.1863 13.3137 11.5 10 11.5Z" fill="white"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= SEARCH ========================= -->
+    <section class="search-section">
+        <div class="search-container motion">
+            <input id="searchInput" class="search-input" placeholder="Search Package......" />
+            <button id="searchBtn" class="search-button motion">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                    <circle cx="11" cy="11" r="6" stroke="white" stroke-width="2"/>
+                    <path d="M21 21L16.65 16.65" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================= MAIN CONTENT ========================= -->
+    <main class="main-content">
+        <h1 class="main-heading">Most Popular Trip Package Recommendation For You</h1>
+
+        <div id="packageList" class="packages-container">
+
+            <div class="package-card motion" data-name="tirupathi">
+                <img src="img 1.jpg" class="package-image">
+                <div class="package-content">
+                    <h2 class="package-title">Tirupathi</h2>
+                    <p class="package-subtitle">Srinagar, Pari Mahal</p>
+                    <p class="package-description">Tirupati, is a famous town located in the Chittoor district of Andhra Pradesh, near the Tamil Nadu border. It is renowned for the Tirumala Venkateswara Temple, dedicated to Lord Venkateswara, a form of Lord Vishnu</p>
+                    <button class="view-package-btn motion">View Package</button>
+                </div>
+            </div>
+
+            <div class="package-card motion" data-name="kashmir">
+                <img src="img 2.jpg" class="package-image">
+                <div class="package-content">
+                    <h2 class="package-title">Kashmir</h2>
+                    <p class="package-subtitle">Srinagar, Pari Mahal</p>
+                    <p class="package-description">Kashmir, often called "Paradise on Earth," is one of India's most breathtaking travel destinations, known for its snow-capped mountains, lush valleys, serene lakes, and rich cultural heritage.</p>
+                    <button class="view-package-btn motion">View Package</button>
+                </div>
+            </div>
+
+            <div class="package-card motion" data-name="goa">
+                <img src="img 3.jpg" class="package-image">
+                <div class="package-content">
+                    <h2 class="package-title">Goa</h2>
+                    <p class="package-subtitle">Srinagar, Pari Mahal</p>
+                    <p class="package-description">Goa is one of India’s most vibrant coastal destinations, famous for its golden beaches, lively nightlife, serene backwaters, Portuguese heritage, and rich cultural experiences.</p>
+                    <button class="view-package-btn motion">View Package</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ========================= FOOTER ========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column footer-left">
+                <img src="logo 2.png" class="footer-logo">
+                <p class="footer-description">
+                    In an industry witnessing expected growth, Travelkeet is truly carving a name for itself by adding value to enjoyable vacation destinations. We are not just building tourism facilities; we're creating experiences!
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>COMPANY</h3>
+                <ul>
+                    <a>Our Vehicles</a><br>
+                    <a>About Us</a><br>
+                    <a>Blogs</a><br>
+                    <a>FAQs</a><br>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>SERVICES</h3>
+                <ul>
+                    <a>Campervan</a><br>
+                    <a>CFC</a><br>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>INFORMATION</h3>
+                <ul>
+                    <a>Contact</a><br>
+                    <a>Privacy Policy</a><br>
+                    <a>Terms & Conditions</a><br>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">© 2024 Travelkeet</div>
+    </footer>
+
+    <!-- ========================= SCRIPTS ========================= -->
+    <script>
+        const hamburger = document.getElementById("hamburgerBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const closeMenu = document.getElementById("closeMenu");
+
+        hamburger.onclick = () => mobileMenu.classList.add("open");
+        closeMenu.onclick = () => mobileMenu.classList.remove("open");
+
+        // MOBILE TOUCH EFFECT
+        document.querySelectorAll(".motion").forEach(el => {
+            el.addEventListener("touchstart", () => el.classList.add("touch-active"));
+            el.addEventListener("touchend", () => el.classList.remove("touch-active"));
+        });
+
+        /* ========================= SEARCH FILTER ========================= */
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const cards = document.querySelectorAll(".package-card");
+
+        function filterPackages() {
+            const query = searchInput.value.toLowerCase();
+
+            cards.forEach(card => {
+                const name = card.getAttribute("data-name");
+
+                if (name.includes(query) || query === "") {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        searchBtn.addEventListener("click", filterPackages);
+    </script>
+
+</body>
+</html>

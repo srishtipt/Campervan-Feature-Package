@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature Package - Complete</title>
+    <style>
+        * {  
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;  
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            overflow-y: auto;
+            z-index: 100;
+
+        }
+
+        .logo-container {
+            padding: 18px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+
+        .logo-container svg {
+            width: 180px;
+            height: auto;
+        }
+
+        .nav-menu {
+            padding: 8px 10px;
+        }
+
+        .nav-item {
+            padding: 11px 14px;
+            margin-bottom: 1px;
+            cursor: pointer;
+            font-size: 18px;   
+            color: #000000;
+            font-weight: 500;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-item:hover {
+            background-color: #f5f5f5;
+        }
+
+        .nav-item.active {
+            background-color: #5edb8f;
+            color: #000000;
+        }
+
+        .nav-arrow {
+            font-size: 10px;
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-left: 180px;
+        }
+
+        /* Top Header */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 180px;
+            right: 0;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 90;
+            margin-left: 60px;
+        }
+
+        .header-left h1 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #5edb8f;
+            margin-bottom: 3px;
+        }
+
+        .header-left p {
+            font-size: 18px;
+            color: #999999;
+        }
+
+        .profile-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #5edb8f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+
+        /* Content Area */
+        .content {
+            margin-top: 85px;
+            padding: 0;
+        }
+
+        /* Main Content Sheet */
+        .content-sheet {
+            background-color: #ffffff;
+            min-height: calc(100vh - 85px);
+            padding: 28px 32px;
+            margin-left: 60px;
+        }
+
+        /* Title Row */
+        .title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 30px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .package-requests-btn {
+            background-color: #5edb8f;
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            background-color: #ff4757;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Operator Section */
+        .operator-section {
+            margin-bottom: 28px;
+        }
+
+        .operator-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .operator-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .operator-name {
+            font-size: 30px;
+            font-weight: 600;
+            color: #000000;
+            margin-right: 12px;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 17px;
+        }
+
+        .rating-value {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .approve-btn, .reject-btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 18px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background-color: #5edb8f;
+            color: #ffffff;
+        }
+
+        .reject-btn {
+            background-color: #ffffff;
+            color: #ff4757;
+            border: 1px solid #ff4757;
+        }
+
+        .operator-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 50px;
+            margin-bottom: 28px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        .info-label {
+            color: #000000;
+            font-weight: 500;
+            margin-right: 8px;
+            min-width: 140px;
+        }
+
+        .info-value {
+            color: #000000;
+        }
+
+        /* Package Details Section */
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .details-container {
+            margin-bottom: 32px;
+        }
+
+        .details-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 50px;
+            margin-bottom: 18px;
+        }
+
+        .detail-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .detail-label {
+            font-size: 16px;
+            color: #000000;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .detail-input {
+            padding: 8px 0;
+            border: none;
+            border-bottom: 1px solid #5edb8f;
+            font-size: 13px;
+            color: #000000;
+            background-color: transparent;
+            outline: none;
+        }
+
+        .details-row:first-of-type .detail-field,
+        .details-row:last-of-type .detail-field {
+            flex-direction: row;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .details-row:first-of-type .detail-label,
+        .details-row:last-of-type .detail-label {
+            margin-bottom: 0;
+            min-width: 140px;
+        }
+
+        .details-row:first-of-type .detail-input{
+            width: 320px;
+        }
+        .details-row:last-of-type .detail-input {
+            width: 1050px;
+        }
+
+        .detail-select {
+            padding: 6px 30px 6px 10px;
+            border: 1px solid #5edb8f;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #000000;
+            background-color: #ffffff;
+            cursor: pointer;
+            outline: none;
+            width: 150px;
+            overflow: visible;
+            position: relative;
+            transform-origin: top center !important;
+        }
+        .detail-select option {
+            position: relative;
+        }
+
+        select {
+            direction: ltr;
+        }
+
+        select::-ms-expand {
+            display: block;
+        }
+
+        .inline-field {
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .inline-field .detail-label {
+            margin-bottom: 0;
+        }
+
+        /* Additional Details Section */
+        .additional-section {
+            margin-top: 32px;
+        }
+
+        .additional-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 6px;
+            margin-left: 500px;
+            text-align: left;
+        }
+
+        .additional-subtitle {
+            font-size: 18px;
+            color: #999999;
+            margin-bottom: 28px;
+            margin-left: 450px;
+            text-align: left;
+        }
+
+        .upload-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 300px;
+            margin-bottom: 22px;
+            align-items: center;
+        }
+
+        .upload-left {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .day-label {
+            font-size: 16px;
+            color: #000000;
+            font-weight: 500;
+            white-space: nowrap;
+            min-width: 90px;
+        }
+
+        .upload-input-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            margin-left: 22px;
+        }
+
+        .upload-line {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #5edb8f;
+            outline: none;
+            background: transparent;
+            padding: 6px 0;
+        }
+
+        .image-icon {
+            width: 20px;
+            height: 20px;
+            color: #4A9EFF;
+            margin-left: 14px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .detail-input-large {
+            width: 600px;
+            padding: 12px 14px;
+            border: 1px solid #5edb8f !important;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #aaaaaa;
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        .detail-input-large::placeholder {
+            color: #aaaaaa;
+        }
+
+        .checkbox-label {
+            font-size: 18px;
+            color: #000000;
+        }
+
+        .duration-select {
+            width: 220px;
+        }
+
+        /* Transport/Pricing Section Styles */
+        .section-container {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding-left: 80px;
+        }
+
+        .main-heading {
+            font-size: 30px;
+            font-weight: 600;
+            color: #000000;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .sub-heading {
+            font-size: 28px;
+            font-weight: 600;
+            color: #000000;
+            text-align: left;
+            margin-bottom: 12px;
+        }
+
+        .description-text {
+            font-size: 16px;
+            color: #999999;
+            text-align: left;
+            margin-bottom: 6px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .input-label {
+            font-size: 16px;
+            color: #000000;
+            font-weight: 400;
+            min-width: 100px;
+        }
+
+        .input-field {
+            width: 300px;
+            padding: 12px 16px;
+            border: 1px solid #5edb8f;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #5edb8f;
+            background-color: #ffffff;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: #5edb8f;
+        }
+
+        .add-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: #5edb8f;
+            color: #ffffff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0;
+            width: fit-content;
+        }
+
+        .add-button:hover {
+            background-color: #4ecb7f;
+        }
+
+        .plus-icon {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section-text-group {
+            margin-left: 480px;
+            text-align: left;
+        }
+
+        .caravan-description-group,
+        .hotel-description-group,
+        .pricing-description-group {
+            margin-left: 350px;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .desc-line-1 {
+            margin-left: 50px;
+        }
+
+        .desc-line-2 {
+            margin-left: 0px;
+            font-size: 14px;
+            color: #777777;
+        }
+
+        /* Final Buttons Styling */
+        .final-buttons {
+            display: flex;
+            justify-content: flex-start;
+            gap: 40px;
+            margin: 50px 0 40px;
+            margin-left: 450px;
+        }
+
+        .confirm-btn,
+        .cancel-btn {
+            padding: 14px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .confirm-btn {
+            background-color: #5edb8f;
+            color: #ffffff;
+        }
+
+        .confirm-btn:hover {
+            background-color: #4ecb7f;
+        }
+
+        .cancel-btn {
+            background-color: #ff4757;
+            color: #ffffff;
+        }
+
+        .cancel-btn:hover {
+            background-color: #e33f4e;
+        }
+
+        select {
+            transform-origin: top center !important;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            overflow: visible !important;
+        }
+
+        .custom-select-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .max-group-input::-webkit-outer-spin-button,
+        .max-group-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .max-group-input {
+            -moz-appearance: textfield;
+            width: 160px;
+        }
+
+        .dropdown-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            font-size: 14px;
+            color: #000;
+        }
+
+        /* ID + CARD LAYOUT (Caravan & Hotel) */
+        .id-and-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .id-card-column {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .add-button-row {
+            display: flex;
+            justify-content: center;
+        }
+
+        .dynamic-block {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Vehicle / Hotel Card */
+        .vehicle-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 22px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            max-width: 650px;
+        }
+
+        .vehicle-img-wrapper {
+            width: 170px;
+            height: 170px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .vehicle-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vehicle-info {
+            flex: 1;
+        }
+
+        .vehicle-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .vehicle-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .vehicle-close {
+            font-size: 20px;
+            color: #ff4757;
+            cursor: pointer;
+        }
+
+        .vehicle-row {
+            font-size: 14px;
+            margin: 2px 0;
+        }
+
+        .vehicle-row .label {
+            display: inline-block;
+            min-width: 100px;
+            color: #444;
+        }
+
+        .vehicle-row .value {
+            color: #222;
+        }
+
+        .price-highlight {
+            color: #28b46a;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .per-night {
+            color: #999;
+            margin-left: 6px;
+        }
+
+        .view-detail-btn {
+            margin-top: 12px;
+            padding: 8px 24px;
+            border-radius: 999px;
+            border: none;
+            background: #55D983;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .view-detail-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ===== IMAGE POPUP (FULL DESKTOP VIEW) ===== */
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .image-modal-close {
+            position: absolute;
+            top: 16px;
+            right: 24px;
+            font-size: 32px;
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo-container">
+             <svg width="140" height="60" viewBox="0 0 140 60">
+                <svg class="logo" viewBox="0 10 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <image 
+                        href="images/Vector.png" 
+                        x="0" 
+                        y="-48" 
+                        width="500" 
+                        height="500"
+                        preserveAspectRatio="xMidYMid meet"
+                    />
+                </svg>
+            </svg>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-item">Dashboard</div>
+            <div class="nav-item">Service Management</div>
+            <div class="nav-item ">Booking</div>
+            <div class="nav-item active">feature package</div>
+            <div class="nav-item">revenue</div>
+            <div class="nav-item">Support Center</div>
+           
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1>Feature Package</h1>
+                <p>Manage and oversee your team for smooth operations</p>
+            </div>
+            <div class="profile-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="content-sheet">
+                <!-- Title Row -->
+                <div class="title-row">
+                    <h2 class="page-title">Feature Package</h2>
+                    
+                </div>
+
+                <!-- Operator Section -->
+                <div class="operator-section">
+                    <div class="operator-header">
+                        <div class="operator-left">
+                            <h3 class="operator-name">Monkey</h3>
+                            <div class="rating">
+                                <span class="star">★</span>
+                                <span class="rating-value">0.0</span>
+                            </div>
+                        </div>
+                       
+                    </div>
+
+                    <div class="operator-info">
+                        <div class="info-row">
+                            <span class="info-label">Operator ID</span>
+                            <span class="info-value">: TK007</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Phone Number</span>
+                            <span class="info-value">: 9345474210</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Package ID</span>
+                            <span class="info-value">: PCK000011</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Alternative Number</span>
+                            <span class="info-value">: 9732145721</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Address</span>
+                            <span class="info-value">: IITM</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email ID</span>
+                            <span class="info-value">: monkey@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package Details -->
+                <div class="details-container">
+                    <h3 class="section-title">Package Details</h3>
+                    
+                    <div class="details-row">
+                        <div class="detail-field">
+                            <label class="detail-label">Package Name</label>
+                            <input type="text" class="detail-input">
+                        </div>
+                        <div class="detail-field">
+                            <label class="detail-label">Package Type</label>
+                            <input type="text" class="detail-input">
+                        </div>
+                    </div>
+
+                    <div class="details-row">
+                        <div class="detail-field inline-field">
+                            <label class="detail-label">Duration</label>
+                            <select class="detail-select duration-select">
+                                <option>2 Days 1 Night</option>
+                                <option>3 Days 2 Night</option>
+                                <option>4 Days 3 Night</option>
+                                <option selected>5 Days 4 Night</option>
+                                <option>6 Days 5 Night</option>
+                                <option>7 Days 6 Night</option>
+                                <option>8 Days 7 Night</option>
+                                <option>9 Days 8 Night</option>
+                                <option>10 Days 9 Night</option>
+                                <option>11 Days 10 Night</option>
+                                <option>12 Days 11 Night</option>
+                                <option>13 Days 12 Night</option>
+                                <option>14 Days 13 Night</option>
+                                <option>15 Days 14 Night</option>
+                            </select>
+                        </div>
+
+                        <div class="detail-field inline-field">
+                            <label class="detail-label">Max Group Size</label>
+                            <div class="custom-select-wrapper">
+                                <input
+                                    type="number"
+                                    id="maxGroupSizeInput"
+                                    class="detail-select max-group-input"
+                                    min="1"
+                                    max="100"
+                                    placeholder="Select or Type"
+                                    list="maxGroupSizeList"
+                                />
+                                <span class="dropdown-arrow">&#9662;</span>
+                            </div>
+                            <datalist id="maxGroupSizeList"></datalist>
+                        </div>
+                    </div>
+
+                    <div class="details-row">
+                        <div class="detail-field full-width">
+                            <label class="detail-label">Destinations</label>
+                            <input type="text" class="detail-input">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Details -->
+                <div class="additional-section">
+                    <h3 class="additional-title">Additional Details</h3>
+                    <p class="additional-subtitle">Upload the photo in the given field</p>
+
+                    <div class="upload-row">
+                        <div class="upload-left">
+                            <span class="day-label">Short Video Clip</span>
+                            <div class="upload-input-container short-upload">
+                                <!-- IMAGE icon with popup -->
+                                <svg class="image-icon" data-image="images/sample-image.png" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <input type="text" class="detail-input-large" placeholder="Enter Details...">
+                    </div>
+
+                    <div id="day-rows-container"></div>
+                </div>
+
+                <!-- Transport Section -->
+                <div class="section-container">
+                    <div class="section-text-group">
+                        <h2 class="main-heading">Transport</h2>
+                        <h3 class="sub-heading">Caravan</h3>
+                    </div>
+
+                    <div class="caravan-description-group">
+                        <p class="description-text desc-line-1">Upload the photo in the given field</p>
+                        <p class="description-text desc-line-2">(You must have already added the caravan to link it with this package)</p>
+                    </div>
+
+                    <!-- Caravan ID + Card + Add button -->
+                    <div class="id-and-card">
+                        <label class="input-label">Caravan ID</label>
+                        <div class="id-card-column" id="caravan-column">
+                            <!-- First static input + card -->
+                            <div class="dynamic-block">
+                                <input type="text" class="input-field" placeholder="CRVHN000011">
+                                <div class="vehicle-card caravan-card">
+                                    <div class="vehicle-img-wrapper">
+                                        <img src="images/Frame 427319819 (4).png" alt="Caravan">
+                                    </div>
+                                    <div class="vehicle-info">
+                                        <div class="vehicle-title-row">
+                                            <span class="vehicle-name">Monkey</span>
+                                            <span class="vehicle-close">✕</span>
+                                        </div>
+                                        <p class="vehicle-row">
+                                            <span class="label">Operator ID :</span>
+                                            <span class="value">TK007</span>
+                                        </p>
+                                        <p class="vehicle-row">
+                                            <span class="label">Caravahn ID :</span>
+                                            <span class="value id-value">CRVHN000011</span>
+                                        </p>
+                                        <p class="vehicle-row">
+                                            <span class="label">Features :</span>
+                                            <span class="value">Available inside</span>
+                                        </p>
+                                        <p class="vehicle-row">
+                                            <span class="label">Pricing :</span>
+                                            <span class="price-highlight">Starting from 1000/-</span>
+                                            <span class="per-night">Per Night</span>
+                                        </p>
+                                        <button class="view-detail-btn">View Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="add-button-row">
+                                <button class="add-button" id="caravan-add-btn">
+                                    ADD
+                                    <span class="plus-icon">+</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotel Section -->
+                <div class="section-container">
+                    <div class="section-text-group">
+                        <h3 class="sub-heading">Hotel</h3>
+                    </div>
+
+                    <div class="hotel-description-group">
+                        <p class="description-text desc-line-1">Upload the photo in the given field</p>
+                        <p class="description-text desc-line-2">(If already added, enter Hotel ID and skip other fields.)</p>
+                    </div>
+
+                    <div class="id-and-card">
+                        <label class="input-label">Hotel ID</label>
+                        <div class="id-card-column" id="hotel-column">
+                            <!-- First static input + card -->
+                            <div class="dynamic-block">
+                                <input type="text" class="input-field" placeholder="HT000011">
+                                <div class="vehicle-card hotel-card">
+                                    <div class="vehicle-img-wrapper">
+                                        <img src="images/1000_F_486094561_osb20KccEe2L07DvNW1iRcj20z63DNIL 11.png" alt="Hotel">
+                                    </div>
+                                    <div class="vehicle-info">
+                                        <div class="vehicle-title-row">
+                                            <span class="vehicle-name">Monkey</span>
+                                            <span class="vehicle-close">✕</span>
+                                        </div>
+                                        <p class="vehicle-row">
+                                            <span class="label">Operator ID :</span>
+                                            <span class="value">TK007</span>
+                                        </p>
+                                        <p class="vehicle-row">
+                                            <span class="label">Hotel ID :</span>
+                                            <span class="value id-value">HT000011</span>
+                                        </p>
+                                        <p class="vehicle-row">
+                                            <span class="label">Features :</span>
+                                            <span class="value">Available inside</span>
+                                        </p>
+                                        <p class="vehicle-row">
+                                            <span class="label">Pricing :</span>
+                                            <span class="price-highlight">Starting from 1000/-</span>
+                                            <span class="per-night">Per Night</span>
+                                        </p>
+                                        <button class="view-detail-btn">View Detail</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="add-button-row">
+                                <button class="add-button" id="hotel-add-btn">
+                                    ADD
+                                    <span class="plus-icon">+</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Section -->
+                <div class="section-container">
+                    <div class="section-text-group">
+                        <h3 class="sub-heading">Pricing</h3>
+                        <div class="pricing-description-group"></div>
+                    </div>
+
+                    <div class="input-row" style="margin-top: 40px;">
+                        <label class="input-label">Price Per Night</label>
+                        <input type="text" class="input-field" placeholder="">
+                    </div>
+                </div>
+
+                <div class="final-buttons">
+                    <button class="confirm-btn">confirm</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE POPUP MODAL -->
+    <div id="image-modal" class="image-modal">
+        <span class="image-modal-close">&times;</span>
+        <img id="image-modal-img" class="image-modal-content" src="" alt="Preview">
+    </div>
+
+    <script>
+     /* DAYS AUTO-ROWS */
+  const durationSelect = document.querySelector('.duration-select');
+  const dayRowsContainer = document.getElementById('day-rows-container');
+
+  function getDaysFromText(text) {
+    const match = text.trim().match(/^(\d+)\s+Days?/i);
+    return match ? parseInt(match[1], 10) : 0;
+  }
+
+  function createDayRow(dayNumber) {
+    const row = document.createElement('div');
+    row.className = 'upload-row';
+    row.innerHTML = `
+      <div class="upload-left">
+        <span class="day-label">Day ${dayNumber}</span>
+        <div class="upload-input-container">
+          <input type="text" class="upload-line" readonly>
+          <!-- IMAGE icon with popup -->
+          <svg class="image-icon" data-image="images/sample-image.png" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+          </svg>
+        </div>
+      </div>
+      <input type="text" class="detail-input-large" placeholder="Enter Details...">
+    `;
+    return row;
+  }
+
+  function updateDayRows() {
+    const selectedText = durationSelect.value;
+    const days = getDaysFromText(selectedText);
+    dayRowsContainer.innerHTML = '';
+    for (let i = 1; i <= days; i++) {
+      dayRowsContainer.appendChild(createDayRow(i));
+    }
+  }
+
+  durationSelect.addEventListener('change', updateDayRows);
+  document.addEventListener('DOMContentLoaded', updateDayRows);
+
+  /* MAX GROUP SIZE DATALIST */
+  document.addEventListener("DOMContentLoaded", function () {
+    const datalist = document.getElementById("maxGroupSizeList");
+    const input = document.getElementById("maxGroupSizeInput");
+
+    for (let i = 1; i <= 100; i++) {
+      const opt = document.createElement("option");
+      opt.value = i;
+      datalist.appendChild(opt);
+    }
+
+    input.addEventListener("change", function () {
+      let v = parseInt(this.value, 10);
+      if (!v || v < 1) v = 1;
+      if (v > 100) v = 100;
+      this.value = v;
+    });
+  });
+
+  /* FUNCTION TO SETUP DYNAMIC ID + CARD SECTION */
+  function setupDynamicSection(columnId, addBtnId, type) {
+    const column = document.getElementById(columnId);
+    const addBtn = document.getElementById(addBtnId);
+    if (!column || !addBtn) return;
+
+    addBtn.addEventListener('click', function () {
+      const block = document.createElement('div');
+      block.className = 'dynamic-block';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'input-field';
+      input.placeholder = type === 'caravan' ? 'Enter Caravan ID' : 'Enter Hotel ID';
+
+      const card = document.createElement('div');
+      card.className = 'vehicle-card ' + (type === 'caravan' ? 'caravan-card' : 'hotel-card');
+      card.style.display = 'none';
+
+      if (type === 'caravan') {
+        card.innerHTML = `
+          <div class="vehicle-img-wrapper">
+            <img src="images/Frame 427319819 (4).png" alt="Caravan">
+          </div>
+          <div class="vehicle-info">
+            <div class="vehicle-title-row">
+              <span class="vehicle-name">Monkey</span>
+              <span class="vehicle-close">✕</span>
+            </div>
+            <p class="vehicle-row">
+              <span class="label">Operator ID :</span>
+              <span class="value">TK007</span>
+            </p>
+            <p class="vehicle-row">
+              <span class="label">Caravahn ID :</span>
+              <span class="value id-value"></span>
+            </p>
+            <p class="vehicle-row">
+              <span class="label">Features :</span>
+              <span class="value">Available inside</span>
+            </p>
+            <p class="vehicle-row">
+              <span class="label">Pricing :</span>
+              <span class="price-highlight">Starting from 1000/-</span>
+              <span class="per-night">Per Night</span>
+            </p>
+            <button class="view-detail-btn">View Detail</button>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="vehicle-img-wrapper">
+            <img src="images/1000_F_486094561_osb20KccEe2L07DvNW1iRcj20z63DNIL 11 (1).png" alt="Hotel">
+          </div>
+          <div class="vehicle-info">
+            <div class="vehicle-title-row">
+              <span class="vehicle-name">Monkey</span>
+              <span class="vehicle-close">✕</span>
+            </div>
+            <p class="vehicle-row">
+              <span class="label">Operator ID :</span>
+              <span class="value">TK007</span>
+            </p>
+            <p class="vehicle-row">
+              <span class="label">Hotel ID :</span>
+              <span class="value id-value"></span>
+            </p>
+            <p class="vehicle-row">
+              <span class="label">Features :</span>
+              <span class="value">Available inside</span>
+            </p>
+            <p class="vehicle-row">
+              <span class="label">Pricing :</span>
+              <span class="price-highlight">Starting from 1000/-</span>
+              <span class="per-night">Per Night</span>
+            </p>
+            <button class="view-detail-btn">View Detail</button>
+          </div>
+        `;
+      }
+
+      block.appendChild(input);
+      block.appendChild(card);
+
+      const addRow = addBtn.parentElement;
+      column.insertBefore(block, addRow);
+
+      // show card when user presses Enter in the new ID input
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          const id = input.value.trim();
+          if (!id) return;
+          const idSpan = card.querySelector('.id-value');
+          if (idSpan) idSpan.textContent = id;
+          card.style.display = 'flex';
+        }
+      });
+    });
+  }
+
+  /* CLOSE (X) HANDLER: remove card + its input */
+  function setupCloseHandler(columnId) {
+    const column = document.getElementById(columnId);
+    if (!column) return;
+
+    column.addEventListener('click', function (e) {
+      if (e.target.classList.contains('vehicle-close')) {
+        const block = e.target.closest('.dynamic-block');
+        if (block) {
+          block.remove(); // removes BOTH the ID input and the card
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setupDynamicSection('caravan-column', 'caravan-add-btn', 'caravan');
+    setupDynamicSection('hotel-column', 'hotel-add-btn', 'hotel');
+
+    // enable removing cards + inputs with red X
+    setupCloseHandler('caravan-column');
+    setupCloseHandler('hotel-column');
+  });
+
+  /* ===== IMAGE ICON POPUP HANDLER ===== */
+  const imageModal = document.getElementById('image-modal');
+  const imageModalImg = document.getElementById('image-modal-img');
+  const imageModalClose = document.querySelector('.image-modal-close');
+
+  document.addEventListener('click', function (e) {
+    const icon = e.target.closest('.image-icon');
+    if (icon) {
+      const src = icon.getAttribute('data-image') || 'images/sample-image.png';
+      imageModalImg.src = src;
+      imageModal.style.display = 'flex';
+    }
+  });
+
+  imageModalClose.addEventListener('click', function () {
+    imageModal.style.display = 'none';
+  });
+
+  imageModal.addEventListener('click', function (e) {
+    if (e.target === imageModal) {
+      imageModal.style.display = 'none';
+    }
+  });
+    </script>
+
+</body>
+</html>

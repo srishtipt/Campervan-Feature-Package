@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TravelKeet — Feature Package (Updated)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --page-bg: #ffffff;
+    --muted: #6b7280;
+    --accent-green: #00b074;
+    --sidebar-start: #f1fbf4;
+    --sidebar-end: #eef9ef;
+    --dark-green: #07533f; /* for avatar darker color fallback */
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#0f172a}
+  body{
+    background: var(--page-bg);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Page shell */
+  .app {
+    min-height:100vh;
+    display:flex;
+    gap:0;
+    align-items:stretch;
+  }
+
+  /* LEFT SIDEBAR - fixed visual column */
+  .sidebar {
+    width:250px;
+    padding:26px 20px;
+    background: white;
+    border-top-right-radius:12px;
+    border-bottom-right-radius:12px;
+    box-shadow: 0 8px 30px rgba(14,24,35,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .brand {
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo {
+    width:52px;height:52px;border-radius:12px;margin-left: 65px;
+    background:linear-gradient(135deg,#14b87d,#36d4a0);
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:18px;
+    box-shadow: 0 8px 20px rgba(0,176,116,0.14);
+  }
+  .brand-title{font-weight:700}
+  .brand-sub{font-size:13px;color:var(--muted);margin-top:2px}
+
+  .nav {
+    display:flex;flex-direction:column;gap:12px;padding-top:6px;
+  }
+  .nav a{
+    text-decoration:none;color:#074b33;padding:10px 12px;border-radius:10px;font-weight:700;
+    display:inline-block;
+    transition:background .15s ease, transform .08s ease;
+  }
+  .nav a:hover{ transform: translateX(4px); }
+  /* Active nav styled to match your reference green */
+  .nav a.active {
+  background: linear-gradient(180deg, #16c77f, #00b074); /* solid/bright green gradient */
+  color: #ffffff;                                       /* white text */
+  padding-left: 14px;                                   /* keep text spacing */
+  padding-right: 14px;
+  border-left: none;                                    /* remove the left stripe */
+  box-shadow: 0 8px 20px rgba(0,176,116,0.12);          /* soft green shadow */
+}
+  /* MAIN area (header + content). content centered column with max-width */
+  .main {
+    flex:1;
+    padding:28px 40px;
+    position:relative;
+  }
+  /* Top header row: title left, icons aligned to far right of the page (not just content) */
+  .header {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  /* left header (title + meta + stat boxes) */
+  .header-left {
+    max-width: 920px;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .title {
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .title h1 {
+    margin:0;font-size:22px;font-weight:800;
+    letter-spacing:0.4px;
+  }
+  /* meta group - label bold (Profile Created / Location) and value normal */
+  .meta-row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  .meta-label{font-weight:800;margin-right:6px}
+  .meta-value{font-weight:400;color:var(--muted)}
+
+  /* small stats cards row */
+  .stat-row {
+    display:flex;
+    gap:18px;
+    margin-top:12px;
+    align-items:center;
+  }
+  .stat {
+    background:#fff;
+    padding:16px;
+    border-radius:12px;
+    box-shadow: 0 22px 50px rgba(15,23,42,0.06);
+    min-width:160px;
+  }
+  .stat .label{font-size:13px;color:var(--muted)}
+  .stat .value{font-size:28px;font-weight:800;margin-top:6px}
+  .stat.small-note{font-size:12px;color:#16a34a;font-weight:800;margin-top:6px}
+
+  /* Right side icons (pinned right) */
+  .header-right {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-left:auto; /* push to far right */
+  }
+  .circle-btn{
+    width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;
+    box-shadow: 0 12px 30px rgba(46,64,64,0.03);
+    transition: transform .12s ease;
+  }
+  .circle-btn:active{ transform: translateY(1px); }
+
+  /* bell: soft yellow background with subtle shadow like reference */
+  .bell {
+    background: linear-gradient(180deg,#fff9ef,#fff4e4);
+    color:#c9770b;
+    box-shadow: 0 12px 30px rgba(249,176,66,0.06), 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid rgba(249,176,66,0.06);
+  }
+
+  /* chat: white transparent with faint border & inner glow */
+  .chat {
+    background: #ffffff;
+    border: 1px solid rgba(15,23,42,0.04);
+    box-shadow: 0 6px 18px rgba(8,20,44,0.03);
+    color:#4b5563;
+  }
+
+  /* Avatar: override to make it match image 2 (larger solid green with white FA icon) */
+  .circle-btn.avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #22c27f, #00b074); /* green gradient */
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(14, 85, 57, 0.14), 0 2px 6px rgba(0,0,0,0.06);
+    transform: translateZ(0);
+  }
+
+  /* size and align the font-awesome icon inside avatar */
+  .circle-btn.avatar i {
+    font-size: 20px;    /* 18-22px to taste */
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  /* Add Feature Package button: placed near top-right under icons */
+  .add-feature {
+    position:absolute;
+    right:40px;
+    top:100px; /* adjust to be below header icons */
+    background: linear-gradient(180deg,#3fd392,#00b074);
+    color:white;
+    padding:8px 14px;
+    border-radius:12px;
+    font-weight:800;
+    box-shadow: 0 12px 30px rgba(0,176,116,0.14);
+    border:none;
+    cursor:pointer;
+  }
+
+  /* cards grid: center content by constraining width */
+  .center-column {
+    width:100%;
+    max-width:980px;
+    margin-top:22px;
+  }
+
+  .cards-grid {
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:30px;
+    margin-top:18px;
+  }
+
+  /* feature card */
+  .feature {
+    position:relative;
+    background:#fff;
+    border-radius:12px;
+    padding:18px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+    box-shadow:
+      0 48px 90px rgba(15,23,42,0.06), /* big soft shadow like sample */
+      0 10px 28px rgba(15,23,42,0.04);
+    overflow:visible;
+  }
+
+  /* thumbnail on left */
+  .thumb {
+    width:210px;height:144px;border-radius:10px;overflow:hidden;flex:0 0 210px;box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  .thumb img{width:200%;height:100%;object-fit:cover;display:block}
+
+  /* card body */
+  .f-body{flex:1;display:flex;flex-direction:column;gap:8px}
+  .f-title{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .f-title h3{margin:0;font-size:16px;font-weight:800}
+  .rating {
+    background: #fff5ec;
+    color:#c76a2d;
+    padding:6px 9px;border-radius:999px;font-weight:800;font-size:13px;
+    box-shadow: 0 6px 16px rgba(199,106,45,0.08);
+    flex-shrink:0;
+  }
+  .meta-lines{font-size:13px;color:var(--muted);line-height:1.5}
+  .view {
+    display:inline-block;padding:10px 16px;border-radius:10px;background:linear-gradient(180deg,#28cb8a,#00b074);color:white;text-decoration:none;font-weight:200;margin-top:6px;
+    box-shadow:0 14px 26px rgba(0,176,116,0.12);
+    width:fit-content;
+  }
+
+  /* rating badge floating top-right of each card (visual like sample) */
+  .feature .rating-badge{
+    position:absolute;top:14px;right:14px;
+    background:#fff5ec;color:#d8ad1d;padding:6px 9px;border-radius:999px;font-weight:800;font-size:13px;
+    box-shadow: 0 8px 24px rgba(199,106,45,0.06);
+  }
+
+  /* subtle full-page rounded border like sample */
+  .page-edge {
+    position:fixed;inset:6px;border-radius:10px;pointer-events:none;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.03) inset;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 1100px){
+    .sidebar{width:200px;padding:20px}
+    .thumb{width:130px;height:92px;flex:0 0 130px}
+  }
+  @media (max-width: 840px){
+    .app{flex-direction:column}
+    .sidebar{width:100%;height:auto;border-radius:12px 12px 8px 8px;order:0}
+    .main{padding:18px 20px}
+    .header-right{margin-left:0}
+    .center-column{max-width:100%}
+    /* keep 2 columns on mobile per your request */
+    .cards-grid{grid-template-columns: repeat(2, 1fr);gap:14px}
+    .feature{flex-direction:column;align-items:stretch;padding:14px}
+    .thumb{width:100%;height:120px;flex:0 0 100%}
+    .feature .rating-badge{top:12px;right:12px}
+  }
+  @media (max-width:420px){
+    .thumb{height:96px}
+    .logo{width:44px;height:44px}
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <div class="logo"><span style="font-size:18px"><img src="images/travelkeet.jpg" alt=""></span></div>
+        
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#">Dashboard</a>
+        <a href="#">Service Management</a>
+        <a href="#">Booking</a>
+        <a href="#" class="active">Feature Package</a>
+        <a href="#">Revenue</a>
+        <a href="#">Support Center</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- Header -->
+      <div class="header" role="banner">
+        <div class="header-left">
+          <div class="title">
+            <h1>MONKEY : TV005</h1>
+          </div>
+
+          <!-- Meta lines: label bold, values normal -->
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div class="meta-row">
+              <div class="meta-label">Profile Created :</div>
+              <div class="meta-value">Jan. 10, 2025, 6:48 p.m</div>
+            </div>
+            <div class="meta-row">
+              <div class="meta-label">Location :</div>
+              <div class="meta-value">IITM</div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="label">Feature Package</div>
+              <div class="value">1</div>
+            </div>
+
+            <div class="stat">
+              <div class="label">Total Booking</div>
+              <div class="value" style="color:#16a34a">5</div>
+              <div class="small-note" style="margin-top:8px;color:#16a34a">Increased by 7%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right" aria-hidden="false">
+          <!-- bell: outline circle with bell -->
+          <button class="circle-btn bell" title="Notifications" aria-label="Notifications">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3C9.79 3 8 4.79 8 7v3.18c0 .74-.2 1.47-.57 2.08L6 14h12l-1.43-1.74A3.5 3.5 0 0116 10.18V7c0-2.21-1.79-4-4-4z" stroke="#00c07a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 18a2.5 2.5 0 005 0" stroke="#00c07a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Avatar (FontAwesome icon inside green circle) -->
+          <button class="circle-btn avatar" title="Profile" aria-label="Profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Add Feature button (positioned under icons on right) -->
+        <button class="add-feature" title="Add feature package">Add Feature Package</button>
+      </div>
+
+      
+
+      <!-- center content column -->
+      <div class="center-column">
+        <div class="cards-grid" role="list">
+
+          <!-- Card 1 -->
+          <article class="feature" role="listitem">
+            <div class="thumb">
+              <img src="images/pckg123.jpg" alt="Night Ride">
+            </div>
+
+            <div class="f-body">
+              <div class="f-title">
+                <h3>Night Ride</h3>
+              </div>
+
+              <div class="meta-lines">
+                <div>Operator ID : TK007</div>
+                <div>Operator Name : Monkey</div>
+                <div>No. of campervan : 2</div>
+              </div>
+
+              <a class="view" href="#" role="button">View Detail</a>
+            </div>
+
+            <div class="rating-badge">★ 7.8</div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature" role="listitem">
+            <div class="thumb">
+              <img src="images/packg234.jpg" alt="Blossom Day">
+            </div>
+
+            <div class="f-body">
+              <div class="f-title">
+                <h3>Blossom day</h3>
+              </div>
+
+              <div class="meta-lines">
+                <div>Operator ID : TK007</div>
+                <div>Operator Name : Monkey</div>
+                <div>No. of campervan : 2</div>
+              </div>
+
+              <a class="view" href="#" role="button">View Detail</a>
+            </div>
+
+            <div class="rating-badge">★ 7.8</div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature" role="listitem">
+            <div class="thumb">
+              <img src="images/pckg123.jpg" alt="Night Ride">
+            </div>
+
+            <div class="f-body">
+              <div class="f-title"><h3>Night Ride</h3></div>
+
+              <div class="meta-lines">
+                <div>Operator ID : TK007</div>
+                <div>Operator Name : Monkey</div>
+                <div>No. of campervan : 2</div>
+              </div>
+
+              <a class="view" href="#" role="button">View Detail</a>
+            </div>
+
+            <div class="rating-badge">★ 7.8</div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="feature" role="listitem">
+            <div class="thumb">
+              <img src="images/packg234.jpg" alt="Blossom Day">
+            </div>
+
+            <div class="f-body">
+              <div class="f-title"><h3>Blossom day</h3></div>
+
+              <div class="meta-lines">
+                <div>Operator ID : TK007</div>
+                <div>Operator Name : Monkey</div>
+                <div>No. of campervan : 2</div>
+              </div>
+
+              <a class="view" href="#" role="button">View Detail</a>
+            </div>
+
+            <div class="rating-badge">★ 7.8</div>
+          </article>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- decorative page edge -->
+  <div class="page-edge" aria-hidden="true"></div>
+
+  <script>
+    // small interaction hooks
+    document.querySelectorAll('.view').forEach(btn=>{
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        alert('Open detail panel / route here.');
+      });
+    });
+  </script>
+</body>
+</html>

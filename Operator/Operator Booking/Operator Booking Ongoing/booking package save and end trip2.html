@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TravelKeet — Booking Detail (Downloadable)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg:#ffffff;
+    --accent-green:#17b86a;
+    --accent-green-dark:#0f8f55;
+    --accent-red:#e05b55;
+    --muted:#6b7280;
+    --text:#07101a;
+    --card-shadow: 0 20px 40px rgba(15,23,42,0.06);
+    --soft-shadow: 0 8px 20px rgba(15,23,42,0.04);
+    --radius:12px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+/* Page wrapper */
+  .page {
+    max-width:1100px;
+    margin:28px auto;
+    padding:28px 36px;
+    background:transparent;
+  }
+
+/* Top bar */
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .logo img{ width:102px;height:48px;object-fit:contain; }
+
+/*icon section */
+
+  .icon-btn {
+    width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#fbfbfb);box-shadow:var(--soft-shadow);border:0;cursor:pointer;
+  }
+  .icon-btn.bell{ color:#1dbb73; border:1px solid rgba(29,187,115,0.08) }
+  /* Avatar: filled green circle with white user icon */
+  .btn-icon.btn-avatar {
+    background: linear-gradient(180deg,#22c27f,#00b074);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 30px rgba(0,140,90,0.12);
+    border: none;
+  }
+  .btn-icon.btn-avatar i { color:#fff; font-size:18px; line-height:1; }
+
+/* Download */
+  .download { display:flex; align-items:center; gap:8px; color:var(--muted); font-weight:600; cursor:pointer; }
+
+/* Titles / meta */
+  .title { margin-top:18px; display:flex; align-items:center; justify-content:space-between; }
+  .title-left h1{ margin:0;font-size:22px;font-weight:800; }
+  .meta { color:black; margin-top:8px; font-size:14px; line-height: 1.8; }
+
+/* Request */
+  .request-block{ margin-top:22px; padding:18px 0; }
+  .rid { font-weight:800; font-size:18px; margin:8px 0 2px 0; }
+
+/* Details grid */
+  .details-grid { display:grid; grid-template-columns: 1fr 1fr; gap:18px 40px; margin-top:18px; }
+  .detail-row{ display:flex; justify-content:space-between; gap:8px; padding:6px 0; color:var(--muted); font-size:14px; }
+  .detail-label { font-weight:700; color:#111; width:45% }
+  .detail-value { text-align:left; width:55%; color:#2a3734; font-weight:600 }
+
+/* Sections */
+  .section-title { margin-top:28px; font-size:18px; font-weight:800; color:#111; }
+
+/* Services */
+  .services-list { margin-top:12px; display:flex; flex-direction:column; gap:18px; }
+  .service-card { display:flex; gap:16px; align-items:flex-start; border-radius:12px; padding:14px; background:linear-gradient(180deg,#fff,#fbfbfb); box-shadow: var(--card-shadow); overflow:hidden; width:100%; }
+  .service-thumb { width:140px; height:110px; border-radius:10px; overflow:hidden; flex:0 0 140px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+  .service-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .service-body { flex:1; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+  .service-title{ font-weight:800; font-size:15px; margin:0 }
+  .service-meta{ font-size:13px; color:black; line-height:1.9; margin:0 }
+
+
+  /* view detail pill (small, left) */
+  .view-pill {
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:8px;
+    background:linear-gradient(180deg,#2fdb95,#00b074);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,176,116,0.12);
+    margin-top:10px;
+  }
+/* Trip details block (new) */
+  .trip-block {
+    margin-top:26px;
+    background: linear-gradient(180deg,#fff,#fbfbfb);
+    padding:18px;
+    border-radius:12px;
+    box-shadow: var(--card-shadow);
+    
+  }
+  .trip-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+    align-items:start;
+    margin-top: 25px;
+    
+  }
+  .form-row { display:flex; flex-direction:column; gap:6px; }
+  label.small { font-weight:700; font-size:14px; color:#111; }
+  input[type="text"], input[type="number"], .amount-readonly {
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid rgba(11,107,74,0.12);
+    font-size:14px;
+    outline:none;
+    border-color: #00b074;
+  }
+  input[type="file"] {
+    padding:6px;
+    border:1px solid rgba(11,107,74,0.12);
+    border-radius:6px;
+    background:white;
+    border-color: #00b074;
+  }
+
+/* file preview area */
+  .file-preview {
+    display:flex; gap:12px; align-items:center;
+  }
+  .file-thumb {
+    width:120px; height:90px; border-radius:8px; overflow:hidden; background:#f6f6f6; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted); border:1px solid rgba(0,0,0,0.03);
+  }
+  .file-info { font-size:13px; color:#0b2b25; }
+
+  .note { font-size:13px; color:var(--muted); margin-top:6px; }
+
+/* Save button */
+  .save-row { margin-top:18px; display:flex; justify-content:center; }
+  .btn-primary {
+    background: linear-gradient(180deg,#2fdb95,#00b074);
+    color:white;
+    padding:12px 26px;
+    border-radius:18px;
+    border:0;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow: 0 10px 30px rgba(47,192,122,0.12);
+  }
+  .btn-primary:disabled { opacity:0.6; cursor:not-allowed; }
+
+/* responsive */
+  @media (max-width:980px) {
+    .trip-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width:650px) {
+    .details-grid { grid-template-columns: 1fr; }
+    .trip-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page" role="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="logo">
+        <img src="images/travelkeet.jpg" alt="TravelKeet logo">
+      </div>
+
+      <div class="top-actions" aria-hidden="false">
+        <button class="icon-btn bell" title="Notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell" style="font-size:18px;color:#1dbb73"></i>
+        </button>
+          <button class="btn-icon btn-avatar" title="Profile" aria-label="Profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+      </div>
+    </div>
+
+    <!-- TITLE + DOWNLOAD -->
+    <div class="title" role="region" aria-label="Title area">
+      <div class="title-left">
+        <h1>MONKEY : TV005</h1>
+        <div class="meta"><span style="font-weight:800;">Profile Created :</span> Jan. 10, 2025, 6:48 p.m<br><span style="font-weight:800">Location :</span> IITM</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div id="downloadBtn" class="download" title="Download booking" role="button" aria-pressed="false">
+          <img src='data:image/svg+xml;utf8,
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+          <circle cx="18" cy="18" r="16" fill="%23ffffff" stroke="%23e6e6e6"/>
+          <path d="M18 10v10" stroke="%23000000" stroke-width="1.8" stroke-linecap="round"/>
+         <path d="M13.5 14.5L18 20l4.5-5.5" stroke="%23000000" stroke-width="1.8" 
+          stroke-linecap="round" stroke-linejoin="round"/>
+         </svg>' alt="download" style="width:36px;height:36px">
+          <span style="font-size:14px">Download</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REQUEST ID -->
+    <div class="request-block" aria-labelledby="request-heading">
+      <div id="request-heading" class="subtext">Request ID : <span class="rid">PCK000011</span></div>
+      <div class="subtext.1" style="margin-top:6px">Booking Request on : 09/04/2025</div>
+    </div>
+
+    <!-- Booking Details -->
+    <div class="section-title">Booking Details</div>
+
+    <div class="details-grid" aria-label="Booking details">
+      <div>
+        <div class="detail-row"><div class="detail-label">Caravan ID:</div><div class="detail-value">CRVHN000011</div></div>
+        <div class="detail-row"><div class="detail-label">Trip starting Date:</div><div class="detail-value">14/05/2025</div></div>
+        <div class="detail-row"><div class="detail-label">Trip Ending Date:</div><div class="detail-value">19/05/2025</div></div>
+        <div class="detail-row"><div class="detail-label">Destination:</div><div class="detail-value">Srinagar-Gulmarg-Pahalgam-Sonamarg</div></div>
+      </div>
+
+      <div>
+        <div class="detail-row"><div class="detail-label">Destination:</div><div class="detail-value">ooty</div></div>
+        <div class="detail-row"><div class="detail-label">No. of Guest:</div><div class="detail-value">4</div></div>
+        <div class="detail-row"><div class="detail-label">Guest Name:</div><div class="detail-value">Manju</div></div>
+      </div>
+    </div>
+
+     <!-- Guest Information Details -->
+    <div class="section-title">Guest Information</div>
+
+    <div class="details-grid" aria-label="Booking details">
+      <div>
+        <div class="detail-row"><div class="detail-label">Guest Name:</div><div class="detail-value">Manju</div></div>
+        
+      </div>
+
+      <div>
+        <div class="detail-row"><div class="detail-label">No. of Guest:</div><div class="detail-value">4</div></div>
+        
+      </div>
+    </div>
+
+    <!-- Service details -->
+    <div class="section-title">Service Detail</div>
+
+    <div style="font-weight:700;margin-top:8px;color:#111">Package</div>
+
+    <div class="services-list" role="list">
+      <article class="service-card" role="listitem">
+        <div class="service-thumb" aria-hidden="true">
+          <img src="images/pckg123.jpg" alt="Package">
+        </div>
+
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-title">Monkey</div>
+            <p class="service-meta">Operator ID : TK007<br>Package ID : PCK000011</p>
+          </div>
+
+          <div class="service-features">
+            <div class="label">Features :</div>
+            <div class="service-meta">Available inside</div>
+          </div>
+
+          <div class="service-price">Starting from <span class="sub">1000/- Per Night</span></div>
+
+          <a class="view-pill" href="#" aria-label="View service detail">View Detail</a>
+        </div>
+      </article>
+
+      <div style="font-weight:700;margin-top:6px;color:#111">Caravan</div>
+      <article class="service-card" role="listitem">
+        <div class="service-thumb" aria-hidden="true">
+          <img src="images/vannn1.jpg" alt="Campervan">
+        </div>
+
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-title">Monkey</div>
+            <p class="service-meta">Operator ID : TK007<br>Caravan ID : CRVHN000011</p>
+          </div>
+
+          <div class="service-features">
+            <div class="label">Features :</div>
+            <div class="service-meta">Available inside</div>
+          </div>
+
+          <div class="service-price">Starting from <span class="sub">1000/- Per Night</span></div>
+
+          <a class="view-pill" href="#" aria-label="View service detail">View Detail</a>
+        </div>
+      </article>
+
+      <div style="font-weight:700;margin-top:6px;color:#111">Hotel</div>
+      <article class="service-card" role="listitem">
+        <div class="service-thumb" aria-hidden="true">
+          <img src="images/hotel1.png" alt="Hotel">
+        </div>
+
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-title">Monkey</div>
+            <p class="service-meta">Operator ID : TK007<br>Hotel ID : HT000011</p>
+          </div>
+
+          <div class="service-features">
+            <div class="label">Features :</div>
+            <div class="service-meta">Available inside</div>
+          </div>
+
+          <div class="service-price">Starting from <span class="sub">1000/- Per Night</span></div>
+
+          <a class="view-pill" href="#" aria-label="View service detail">View Detail</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- NEW: Trip details block (below service cards) -->
+    
+      
+
+      <div class="trip-grid">
+        <div class="form-row">
+          <label class="small">Trip End (km)</label>
+          <input id="tripEndKm" type="number" placeholder="Enter extra KMs" min="0">
+        </div>
+
+        <div class="form-row">
+          <label class="small">Extra Amount</label>
+          <input id="extraAmount" type="number" placeholder="Enter extra amount" min="0" step="0.01">
+        </div>
+
+        <div class="form-row">
+          <label class="small">Amount to be completed (INCL 18% GST)</label>
+          <input id="amountWithGst" class="amount-readonly" type="text" readonly placeholder="0.00">
+        </div>
+
+        <div class="form-row">
+          <label class="small">Upload Tripmeter</label>
+          <input id="tripmeterFile" type="file" accept="image/*,application/pdf">
+          <div class="note">Attach tripmeter image or PDF</div>
+        </div>
+
+        <div class="form-row">
+          <label class="small">Give Discount (₹)</label>
+          <input id="discount" type="number" placeholder="Enter discount amount" min="0" step="0.01">
+        </div>
+
+        
+
+        <!-- File preview area spans full width -->
+        <div style="grid-column: 1 / -1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>Selected files / previews</strong></div>
+            <div id="filesStatus" style="color:var(--muted);font-size:13px">No files chosen</div>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap">
+            <div id="tripmeterPreview" class="file-preview" style="min-width:220px"></div>
+            <div id="invoicePreview" class="file-preview" style="min-width:220px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="save-row">
+        <button id="saveTripBtn" class="btn-primary" title="Save and end trip">Save and End Trip</button>
+      </div>
+
+
+    
+
+  </div>
+
+<!-- html2pdf (download logic preserved) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+  // --- Trip details JS: preview files + calc GST + "upload" (simulated) ---
+  const extraAmountEl = document.getElementById('extraAmount');
+  const amountWithGstEl = document.getElementById('amountWithGst');
+  const tripEndKmEl = document.getElementById('tripEndKm');
+  const discountEl = document.getElementById('discount');
+
+  const tripmeterFileEl = document.getElementById('tripmeterFile');
+  const invoiceFileEl = document.getElementById('invoiceFile');
+
+  const tripmeterPreview = document.getElementById('tripmeterPreview');
+  const invoicePreview = document.getElementById('invoicePreview');
+  const filesStatus = document.getElementById('filesStatus');
+  const saveBtn = document.getElementById('saveTripBtn');
+
+  function formatCurrency(num){
+    if(num === '' || num === null || isNaN(Number(num))) return '';
+    return Number(num).toFixed(2);
+  }
+
+  function updateAmountWithGst(){
+    const extra = parseFloat(extraAmountEl.value || 0);
+    const discount = parseFloat(discountEl.value || 0);
+    // amount to be completed = (extra - discount) + 18% GST on (extra - discount)
+    let base = Math.max(0, extra - discount);
+    const gst = base * 0.18;
+    const total = base + gst;
+    amountWithGstEl.value = formatCurrency(total);
+  }
+
+  extraAmountEl.addEventListener('input', updateAmountWithGst);
+  discountEl.addEventListener('input', updateAmountWithGst);
+
+  function clearPreview(container){
+    container.innerHTML = '';
+  }
+
+  function showFilePreview(file, container){
+    clearPreview(container);
+    const wrapper = document.createElement('div');
+    wrapper.style.display = 'flex';
+    wrapper.style.flexDirection = 'column';
+    wrapper.style.gap = '8px';
+    wrapper.style.alignItems = 'flex-start';
+
+    const thumb = document.createElement('div');
+    thumb.className = 'file-thumb';
+
+    const info = document.createElement('div');
+    info.className = 'file-info';
+    info.textContent = file.name;
+
+    // image preview for images
+    if(file.type.startsWith('image/')){
+      const img = document.createElement('img');
+      img.style.maxWidth = '120px';
+      img.style.maxHeight = '90px';
+      img.style.objectFit = 'cover';
+      const reader = new FileReader();
+      reader.onload = () => { img.src = reader.result; thumb.innerHTML = ''; thumb.appendChild(img); };
+      reader.readAsDataURL(file);
+    } else if (file.type === 'application/pdf'){
+      thumb.innerHTML = '<svg width="64" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="#f3f4f6"/><path d="M8 7h8" stroke="#9ca3af" stroke-width="1.4"/><path d="M8 11h8" stroke="#9ca3af" stroke-width="1.4"/><path d="M8 15h5" stroke="#9ca3af" stroke-width="1.4"/></svg>';
+    } else {
+      thumb.textContent = file.name.split('.').pop().toUpperCase();
+    }
+
+    wrapper.appendChild(thumb);
+    wrapper.appendChild(info);
+    container.appendChild(wrapper);
+
+    // update status text
+    filesStatus.textContent = 'Files chosen';
+  }
+
+  tripmeterFileEl.addEventListener('change', function(e){
+    const f = e.target.files[0];
+    if(!f){ tripmeterPreview.innerHTML=''; filesStatus.textContent = invoiceFileEl.files.length ? 'Files chosen' : 'No files chosen'; return; }
+    showFilePreview(f, tripmeterPreview);
+  });
+
+  invoiceFileEl.addEventListener('change', function(e){
+    const f = e.target.files[0];
+    if(!f){ invoicePreview.innerHTML=''; filesStatus.textContent = tripmeterFileEl.files.length ? 'Files chosen' : 'No files chosen'; return; }
+    showFilePreview(f, invoicePreview);
+  });
+
+  // Save and End Trip: validate and then simulate upload by creating a downloadable JSON summary
+  saveBtn.addEventListener('click', async function(){
+    // simple validation: require either extra amount or trip km to be filled
+    const tripKm = tripEndKmEl.value.trim();
+    const extra = extraAmountEl.value.trim();
+    if(!tripKm && !extra){
+      alert('Please enter Trip End (km) or Extra Amount before saving.');
+      return;
+    }
+
+    // package data
+    const data = {
+      requestId: document.querySelector('.rid').textContent.trim(),
+      tripEndKm: tripKm || null,
+      extraAmount: extra || null,
+      discount: discountEl.value || null,
+      amountWithGst: amountWithGstEl.value || null,
+      timestamp: new Date().toISOString()
+    };
+
+    // include file names (actual file bytes would be uploaded to server in real app)
+    const files = [];
+    if(tripmeterFileEl.files[0]) files.push({ role:'tripmeter', name: tripmeterFileEl.files[0].name, type: tripmeterFileEl.files[0].type, size: tripmeterFileEl.files[0].size });
+    if(invoiceFileEl.files[0]) files.push({ role:'invoice', name: invoiceFileEl.files[0].name, type: invoiceFileEl.files[0].type, size: invoiceFileEl.files[0].size });
+    data.files = files;
+
+    // simulate server upload by downloading a JSON summary file (you can replace this with real upload)
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${data.requestId}_trip_summary.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    // visual feedback
+    alert('Trip saved locally (summary downloaded). Replace the client-side download with your server upload logic if needed.');
+  });
+
+  // ----- keep your other handlers (download pdf, cancel/reject) -----
+  // small helper to wait for images inside a container to load
+  function waitForImages(container, timeout = 7000) {
+    const imgs = Array.from(container.querySelectorAll('img'));
+    if (!imgs.length) return Promise.resolve();
+    return Promise.race([
+      Promise.all(imgs.map(img => new Promise(resolve => {
+        if (img.complete && img.naturalWidth !== 0) return resolve();
+        const onLoad = () => { cleanup(); resolve(); };
+        const onErr = () => { cleanup(); resolve(); };
+        const cleanup = () => { img.removeEventListener('load', onLoad); img.removeEventListener('error', onErr); };
+        img.addEventListener('load', onLoad);
+        img.addEventListener('error', onErr);
+      }))),
+      new Promise((resolve) => setTimeout(resolve, timeout))
+    ]);
+  }
+
+  // minimal inline-all images strategy to improve html2pdf reliability (keeps previously used logic safe)
+  async function inlineAllImages(container) {
+    const imgs = Array.from(container.querySelectorAll('img'));
+    for (const img of imgs) {
+      const src = img.getAttribute('src') || '';
+      if (!src) continue;
+      if (src.startsWith('data:')) continue; // already inlined
+      // try to fetch same-origin or blob conversion (best-effort)
+      try {
+        const resp = await fetch(new URL(src, location.href).href, { mode:'cors' });
+        if (resp.ok) {
+          const blob = await resp.blob();
+          const fr = new FileReader();
+          await new Promise((res, rej) => {
+            fr.onload = () => { img.src = fr.result; res(); };
+            fr.onerror = () => res(); // don't fail the whole flow
+            fr.readAsDataURL(blob);
+          });
+        }
+      } catch(e){
+        // ignore — html2canvas will handle or it may be replaced earlier
+        console.warn('Could not inline image for pdf:', src, e);
+      }
+    }
+  }
+
+  // download PDF button (keeps previous html2pdf behaviour)
+  const downloadEl = document.getElementById('downloadBtn');
+  const exportArea = document.querySelector('.page');
+
+  downloadEl.addEventListener('click', async function(){
+    try {
+      downloadEl.setAttribute('aria-busy','true');
+      // hide UI elements you don't want in pdf (optional)
+      document.querySelectorAll('.top-actions, .download, .actions').forEach(el=>el && el.classList.add('hide-for-pdf'));
+      // inline images to improve canvas rendering
+      await inlineAllImages(exportArea);
+      await waitForImages(exportArea, 6000);
+      // scroll to top
+      window.scrollTo(0,0);
+      const opt = {
+        margin: 10,
+        filename: `Booking_${document.querySelector('.rid').textContent.trim()}.pdf`,
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, logging: false, width: exportArea.scrollWidth },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      await html2pdf().set(opt).from(exportArea).save();
+    } catch(err){
+      console.error('PDF generation failed:', err);
+      alert('PDF generation failed — see console for details.');
+    } finally {
+      document.querySelectorAll('.top-actions, .download, .actions').forEach(el=>el && el.classList.remove('hide-for-pdf'));
+      downloadEl.removeAttribute('aria-busy');
+    }
+  });
+
+  // Cancel / Reject handlers (simple confirmations)
+  document.getElementById('cancelBtn').addEventListener('click', function(){
+    if(confirm('Are you sure you want to CANCEL this booking?')) {
+      alert('Booking cancelled');
+    }
+  });
+  document.getElementById('rejectBtn').addEventListener('click', function(){
+    if(confirm('Are you sure you want to REJECT this booking?')) {
+      alert('Booking rejected');
+    }
+  });
+
+</script>
+</body>
+</html>

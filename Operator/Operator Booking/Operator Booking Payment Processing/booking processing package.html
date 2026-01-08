@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TravelKeet — Booking Detail (Downloadable)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  :root{
+    --bg:#ffffff;
+    --accent-green:#17b86a;
+    --accent-green-dark:#0f8f55;
+    --accent-red:#e05b55;
+    --muted:#6b7280;
+    --text:#07101a;
+    --card-shadow: 0 20px 40px rgba(15,23,42,0.06);
+    --soft-shadow: 0 8px 20px rgba(15,23,42,0.04);
+    --radius:12px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  /* Page wrapper */
+  .page {
+    max-width:1100px;
+    margin:28px auto;
+    padding:28px 36px;
+    background:transparent;
+  }
+
+  /* Top bar: logo left, icons right */
+  .topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .logo {
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo img{
+    width:102px;height:48px;object-fit:contain;
+  }
+
+  .top-actions {
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .icon-btn {
+    width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#fbfbfb);box-shadow:var(--soft-shadow);border:0;cursor:pointer;
+  }
+  .icon-btn.bell{ color:#1dbb73; border:1px solid rgba(29,187,115,0.08) }
+  /* Avatar: filled green circle with white user icon */
+  .btn-icon.btn-avatar {
+    background: linear-gradient(180deg,#22c27f,#00b074);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 8px 30px rgba(0,140,90,0.12);
+    border: none;
+  }
+  .btn-icon.btn-avatar i { color:#fff; font-size:18px; line-height:1; }
+
+  /* Download action near top-right of content */
+  .download {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--muted);
+    font-weight:600;
+    cursor:pointer;
+  }
+  .download i{ font-size:18px; color:var(--muted) }
+
+  /* Title and meta */
+  .title {
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .title-left h1{
+    margin:0;font-size:22px;font-weight:800;
+  }
+  .meta {
+    color:black;
+    margin-top:8px;
+    font-size:14px;
+    line-height: 1.8;
+  }
+  .meta b{ font-weight:700; color:var(--text); }
+
+  /* Request ID block */
+  .request-block{
+    margin-top:22px;
+    padding:18px 0;
+  }
+  .request-block .rid {
+    font-weight:800;
+    font-size:18px;
+    margin:8px 0 2px 0;
+  }
+  .subtext { color:black; font-size:18px;font-weight: bold;padding-bottom: 15px;margin-top: -15px; }
+
+  /* Booking details grid (two columns) */
+  .details-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:18px 40px;
+    margin-top:18px;
+  }
+  .detail-row{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    padding:6px 0;
+    color:var(--muted);
+    font-size:14px;
+  }
+  .detail-label { font-weight:700; color:#111; width:45% }
+  .detail-value { text-align:left; width:55%; color:#2a3734; font-weight:600 }
+
+  /* Section headings */
+  .section-title { margin-top:28px; font-size:18px; font-weight:800; color:#111; }
+
+  /* ----------------- SERVICE CARD (LEFT-ALIGNED CONTENT) ----------------- */
+  .services-list {
+    margin-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .service-card {
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    border-radius:12px;
+    padding:14px;
+    background:linear-gradient(180deg,#fff,#fbfbfb);
+    box-shadow: var(--card-shadow);
+    overflow:hidden;
+    width:100%;
+  }
+
+  /* thumbnail on the left (small) */
+  .service-thumb {
+    width:140px;
+    height:110px;
+    border-radius:10px;
+    overflow:hidden;
+    flex:0 0 140px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+  }
+  .service-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* all content left-aligned in the body */
+  .service-body {
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:flex-start; /* left align all content */
+  }
+
+  .service-top { display:flex; flex-direction:column; gap:6px; width:100%; }
+  .service-title { font-weight:800; font-size:15px; color:#111; margin:0; }
+  .service-meta { font-size:13px; color:black; line-height:1.9; margin:0; }
+
+  /* features line */
+  .service-features { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); margin-top:6px; }
+  .service-features .label { font-weight:700; color:#111; margin-right:6px; }
+
+  /* pricing moved below and left aligned */
+  .service-price { margin-top:6px; font-weight:700; color:#0b2b25; font-size:13px; }
+  .service-price .sub { color:var(--muted); font-weight:600; font-size:13px; margin-left:8px; }
+
+  /* view detail pill (small, left) */
+  .view-pill {
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:8px;
+    background:linear-gradient(180deg,#2fdb95,#00b074);
+    color:#fff;
+    font-weight:800;
+    font-size:13px;
+    text-decoration:none;
+    box-shadow:0 10px 20px rgba(0,176,116,0.12);
+    margin-top:10px;
+  }
+
+  /* Accept / Reject controls container */
+  .actions {
+    margin-top:32px;
+    display:flex;
+    gap:22px;
+    justify-content:center;
+    align-items:center;
+    padding-bottom:36px;
+  }
+
+  .btn {
+    min-width:140px;
+    padding:10px 22px;
+    border-radius:10px;
+    font-weight:800;
+    font-size:16px;
+    cursor:pointer;
+    background:transparent;
+    border:2px solid transparent;
+  }
+  .btn-accept {
+    color:var(--accent-green-dark);
+    border-color:var(--accent-green-dark);
+    background:linear-gradient(180deg, rgba(16,136,86,0.06), rgba(16,136,86,0.02));
+  }
+  .btn-accept:hover {
+    background: linear-gradient(180deg,var(--accent-green),var(--accent-green-dark));
+    color:white;
+  }
+
+  .btn-reject {
+    color:var(--accent-red);
+    border-color:var(--accent-red);
+    background:linear-gradient(180deg, rgba(224,91,85,0.04), rgba(224,91,85,0.01));
+  }
+  .btn-reject:hover {
+    background: linear-gradient(180deg,#e05b55,#c9423a);
+    color:white;
+  }
+
+  /* small helper to hide during PDF capture */
+  .hide-for-pdf { display:none !important; }
+
+  /* Responsive tweaks */
+  @media (max-width:900px){
+    .details-grid{ grid-template-columns: 1fr; gap:12px }
+    .page{ padding:20px }
+    .service-card{ flex-direction:row; /* keep left thumb but adapt sizes */ }
+    .service-thumb{ width:96px;height:76px;flex:0 0 96px; }
+    .view-pill{ padding:7px 10px }
+    .actions{ margin-top:28px; padding-bottom:24px }
+  }
+
+  @media (max-width:560px){
+    .service-card{ flex-direction:row; gap:10px; padding:12px }
+    .service-thumb{ width:84px;height:64px;flex:0 0 84px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page" role="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="logo">
+        <!-- inline SVG data URL logo (safe) -->
+        <img src='images/travelkeet.jpg' alt="TravelKeet logo">
+      </div>
+
+      <div class="top-actions" aria-hidden="false">
+        <button class="icon-btn bell" title="Notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell" style="font-size:18px;color:#1dbb73"></i>
+        </button>
+          <button class="btn-icon btn-avatar" title="Profile" aria-label="Profile">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </button>
+      </div>
+    </div>
+
+    <!-- TITLE + DOWNLOAD -->
+    <div class="title" role="region" aria-label="Title area">
+      <div class="title-left">
+        <h1>MONKEY : TV005</h1>
+        <div class="meta"><span style="font-weight:800;">Profile Created :</span> Jan. 10, 2025, 6:48 p.m<br><span style="font-weight:800">Location :</span> IITM</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <!-- download uses inline svg icon to avoid CORS for the icon itself -->
+        <div id="downloadBtn" class="download" title="Download booking" role="button" aria-pressed="false">
+          <img src='data:image/svg+xml;utf8,
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36">
+          <circle cx="18" cy="18" r="16" fill="%23ffffff" stroke="%23e6e6e6"/>
+          <path d="M18 10v10" stroke="%23000000" stroke-width="1.8" stroke-linecap="round"/>
+         <path d="M13.5 14.5L18 20l4.5-5.5" stroke="%23000000" stroke-width="1.8" 
+          stroke-linecap="round" stroke-linejoin="round"/>
+         </svg>' alt="download" style="width:36px;height:36px">
+          <span style="font-size:14px">Download</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- REQUEST ID -->
+    <div class="request-block" aria-labelledby="request-heading">
+      <div id="request-heading" class="subtext">Request ID : <span class="rid">PCK000011</span></div>
+      <div class="subtext.1" style="margin-top:6px">Booking Request on : 09/04/2025</div>
+    </div>
+
+    <!-- Booking Details -->
+    <div class="section-title">Booking Details</div>
+
+    <div class="details-grid" aria-label="Booking details">
+      <div>
+        <div class="detail-row"><div class="detail-label">Package ID:</div><div class="detail-value">PCK000011</div></div>
+        <div class="detail-row"><div class="detail-label">Trip starting Date:</div><div class="detail-value">14/05/2025</div></div>
+        <div class="detail-row"><div class="detail-label">Trip Ending Date:</div><div class="detail-value">19/05/2025</div></div>
+        
+        <div class="detail-row"><div class="detail-label">Destination:</div><div class="detail-value">Srinagar-Gulmarg-Pahalgam-Sonamarg</div></div>
+      </div>
+
+      <div>
+        <div class="detail-row"><div class="detail-label">Destination:</div><div class="detail-value">ooty</div></div>
+        <div class="detail-row"><div class="detail-label">No. of Guest:</div><div class="detail-value">4</div></div>
+        <div class="detail-row"><div class="detail-label">Guest Name:</div><div class="detail-value">Manju</div></div>
+        
+      </div>
+    </div>
+
+    <!-- Service details -->
+    <div class="section-title">Service Detail</div>
+
+    <div style="font-weight:700;margin-top:8px;color:#111">Package</div>
+
+    <div class="services-list" role="list">
+      <!-- Card 1 -->
+      <article class="service-card" role="listitem">
+        <div class="service-thumb" aria-hidden="true">
+          <!-- Replace these data URLs with your local relative path like "images/pckg123.jpg"
+               If you use a remote URL that blocks CORS, the script will replace it with a placeholder.
+               Example same-origin path: <img src="images/pckg123.jpg" alt="Package"> -->
+          <img src='images/pckg123.jpg' alt="Package">
+        </div>
+
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-title">Monkey</div>
+            <p class="service-meta">Operator ID : TK007<br>Package ID : PCK000011</p>
+          </div>
+
+          <div class="service-features">
+            <div class="label">Features :</div>
+            <div class="service-meta">Available inside</div>
+          </div>
+
+          <div class="service-price">Starting from <span class="sub">1000/- Per Night</span></div>
+
+          <a class="view-pill" href="#" aria-label="View service detail">View Detail</a>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <div style="font-weight:700;margin-top:6px;color:#111">Caravan</div>
+      <article class="service-card" role="listitem">
+        <div class="service-thumb" aria-hidden="true">
+          <img src='images/vannn1.jpg' alt="Campervan">
+        </div>
+
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-title">Monkey</div>
+            <p class="service-meta">Operator ID : TK007<br>Caravan ID : CRVHN000011</p>
+          </div>
+
+          <div class="service-features">
+            <div class="label">Features :</div>
+            <div class="service-meta">Available inside</div>
+          </div>
+
+          <div class="service-price">Starting from <span class="sub">1000/- Per Night</span></div>
+
+          <a class="view-pill" href="#" aria-label="View service detail">View Detail</a>
+        </div>
+      </article>
+
+      <!-- Card 3 - example using a relative local image path;
+           if you prefer, use images/vannn1.jpg (same-origin) so inlining works -->
+      <div style="font-weight:700;margin-top:6px;color:#111"></div>
+      <div style="font-weight:700;margin-top:6px;color:#111">Hotel</div>
+      <article class="service-card" role="listitem">
+        <div class="service-thumb" aria-hidden="true">
+          <!-- Put your real file path here (same-origin). Example:
+               <img src="images/vannn1.jpg" alt="Hotel"> -->
+          <img src="images/hotel1.png" alt="Hotel">
+        </div>
+
+        <div class="service-body">
+          <div class="service-top">
+            <div class="service-title">Monkey</div>
+            <p class="service-meta">Operator ID : TK007<br>Hotel ID : HT000011</p>
+          </div>
+
+          <div class="service-features">
+            <div class="label">Features :</div>
+            <div class="service-meta">Available inside</div>
+          </div>
+
+          <div class="service-price">Starting from <span class="sub">1000/- Per Night</span></div>
+
+          <a class="view-pill" href="#" aria-label="View service detail">View Detail</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Accept / Reject buttons -->
+    <div class="actions" role="group" aria-label="Accept or reject booking">
+      <button class="btn btn-accept" style="background:#00b074;color:white" id="acceptBtn"></i>Processing</button>
+      
+    </div>
+
+  </div>
+
+<!-- html2pdf library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+/*
+  Robust image inlining + PDF export:
+  - Tries to fetch each <img> and convert to dataURL.
+  - If fetch fails due to CORS, tries to draw via an Image() with crossOrigin='anonymous' (may still fail).
+  - If both fail, replaces that image with an inline SVG placeholder so pdf still generates.
+  - Then calls html2pdf.
+*/
+
+function waitForImages(container, timeout = 7000) {
+  const imgs = Array.from(container.querySelectorAll('img'));
+  if (!imgs.length) return Promise.resolve();
+  return Promise.race([
+    Promise.all(imgs.map(img => new Promise(resolve => {
+      if (img.complete && img.naturalWidth !== 0) return resolve();
+      const onLoad = () => { cleanup(); resolve(); };
+      const onErr = () => { cleanup(); resolve(); };
+      const cleanup = () => { img.removeEventListener('load', onLoad); img.removeEventListener('error', onErr); };
+      img.addEventListener('load', onLoad);
+      img.addEventListener('error', onErr);
+    }))),
+    new Promise((resolve) => setTimeout(resolve, timeout))
+  ]);
+}
+
+// convert Blob to dataURL
+function blobToDataURL(blob) {
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.onerror = () => res(null);
+    fr.readAsDataURL(blob);
+  });
+}
+
+// fallback placeholder (inline SVG) — used when inlining fails
+function placeholderDataUrl(text = 'Image not available', w=140, h=110, bg='%23f9f9f9', fg='%236b7280') {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect rx="10" width="${w}" height="${h}" fill="${bg}"/><text x="10" y="${Math.round(h/2)+4}" font-size="12" fill="${fg}">${text}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+// attempt to fetch and inline an image by URL
+async function fetchAndInline(img) {
+  const src = img.getAttribute('src') || '';
+  if(!src || src.startsWith('data:')) return { success:true };
+
+  // resolve full URL
+  let url;
+  try { url = new URL(src, location.href).href; } catch(e) { console.warn('bad url', src); return { success:false }; }
+
+  // Try fetch first (works if same-origin or server allows CORS)
+  try {
+    const resp = await fetch(url, { mode: 'cors' });
+    if (resp.ok) {
+      const blob = await resp.blob();
+      const dataUrl = await blobToDataURL(blob);
+      if (dataUrl) { img.src = dataUrl; return { success:true }; }
+    } else {
+      console.warn('fetch failed (non-ok) for', url, resp.status);
+    }
+  } catch (err) {
+    console.warn('fetch error for', url, err);
+  }
+
+  // Next approach: try drawing the image via an offscreen Image with crossOrigin
+  try {
+    await new Promise((resolve, reject) => {
+      const tmp = new Image();
+      tmp.crossOrigin = 'anonymous';
+      tmp.onload = () => resolve(tmp);
+      tmp.onerror = () => reject(new Error('image load error'));
+      tmp.src = url;
+      // if browser cached and blocked, it may error out quickly; we catch that below
+    });
+    // create canvas and draw
+    const tmp2 = document.createElement('canvas');
+    const ctx = tmp2.getContext('2d');
+    const tmpImg = new Image();
+    tmpImg.crossOrigin = 'anonymous';
+    await new Promise((resolve, reject) => {
+      tmpImg.onload = () => resolve();
+      tmpImg.onerror = () => reject();
+      tmpImg.src = url;
+    });
+    tmp2.width = tmpImg.naturalWidth || Math.min(140, tmpImg.width || 140);
+    tmp2.height = tmpImg.naturalHeight || Math.min(110, tmpImg.height || 110);
+    try {
+      ctx.drawImage(tmpImg, 0, 0, tmp2.width, tmp2.height);
+      const dataUrl = tmp2.toDataURL('image/jpeg', 0.95);
+      img.src = dataUrl;
+      return { success:true };
+    } catch(e) {
+      console.warn('canvas draw failed (likely tainted) for', url, e);
+    }
+  } catch (err) {
+    console.warn('crossOrigin load failed for', url, err);
+  }
+
+  // Final fallback: replace with placeholder SVG so PDF still generates
+  console.error('Could not inline image (CORS or fetch blocked):', url);
+  img.src = placeholderDataUrl('Image removed');
+  return { success:false, url };
+}
+
+async function inlineAllImages(container) {
+  const imgs = Array.from(container.querySelectorAll('img'));
+  const results = [];
+  for (const img of imgs) {
+    results.push(await fetchAndInline(img));
+  }
+  return results;
+}
+
+const downloadEl = document.getElementById('downloadBtn');
+const exportArea = document.querySelector('.page');
+
+function setBusy(el, busy) {
+  el.setAttribute('aria-busy', busy ? 'true' : 'false');
+  el.style.opacity = busy ? 0.6 : 1;
+}
+
+function hideDuringPdf() {
+  document.querySelectorAll('.top-actions, #acceptBtn, #rejectBtn, .download').forEach(el=>{
+    if(el) el.classList.add('hide-for-pdf');
+  });
+}
+function restoreAfterPdf() {
+  document.querySelectorAll('.top-actions, #acceptBtn, #rejectBtn, .download').forEach(el=>{
+    if(el) el.classList.remove('hide-for-pdf');
+  });
+}
+
+downloadEl.addEventListener('click', async function(){
+  try {
+    if (downloadEl.getAttribute('aria-busy') === 'true') return;
+    setBusy(downloadEl, true);
+
+    // Hide controls for PDF view
+    hideDuringPdf();
+    await new Promise(r=>setTimeout(r,120));
+
+    // Inline images (tries fetch -> crossOrigin draw -> placeholder)
+    const results = await inlineAllImages(exportArea);
+    // log details
+    const failed = results.filter(r=> !r.success);
+    if (failed.length) {
+      console.warn('Some images could not be inlined due to CORS or fetch issues. They were replaced by placeholders in the PDF. See console for details.', failed);
+      // optional: notify user
+      // alert('Some images could not be included in the PDF because of CORS restrictions. Check the console for details.');
+    }
+
+    // ensure all images are loaded (inlined ones are data: so immediate)
+    await waitForImages(exportArea, 6000);
+
+    // build filename
+    const ridNode = document.querySelector('.rid');
+    const rid = ridNode ? ridNode.textContent.trim().replace(/\s+/g,'_') : 'Booking';
+    const filename = `Booking_Details_${rid}.pdf`;
+
+    const opt = {
+      margin:       10,
+      filename:     filename,
+      image:        { type: 'jpeg', quality: 0.95 },
+      html2canvas:  { scale: 2, useCORS: true, logging: false, width: exportArea.scrollWidth },
+      jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    window.scrollTo(0,0);
+    await html2pdf().set(opt).from(exportArea).save();
+
+  } catch (err) {
+    console.error('PDF generation failed:', err);
+    alert('PDF generation failed — see console for details.');
+  } finally {
+    restoreAfterPdf();
+    setBusy(downloadEl, false);
+  }
+});
+
+// small interactions (unchanged)
+document.getElementById('acceptBtn').addEventListener('click', function(){
+  if(confirm('Are you sure you want to ACCEPT this booking?')) {
+    alert('Booking accepted');
+  }
+});
+document.getElementById('rejectBtn').addEventListener('click', function(){
+  if(confirm('Are you sure you want to REJECT this booking?')) {
+    alert('Booking rejected');
+  }
+});
+</script>
+</body>
+</html>
